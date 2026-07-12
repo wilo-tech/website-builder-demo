@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wilo Design | Let's Connect</title>
+  <meta name="description" content="멜로우 크리에이티브 스튜디오와 새로운 3D/웹 프로젝트를 시작해보세요. 견적 및 협업 문의 양식을 제공합니다.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Glowing Elements -->
+  <div class="radial-glow"></div>
+  <div class="radial-glow-left"></div>
+
+  <!-- ==========================================
+       1. Global Header (Navigation)
+       ========================================== -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">Wilo Studio<span></span></a>
+      
+      <button class="hamburger" aria-label="메뉴 열기">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav>
+        <ul class="nav-links">
+          <li class="nav-item"><a href="index.html">Home</a></li>
+          <li class="nav-item"><a href="work.html">Works</a></li>
+          <li class="nav-item"><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       2. Contact Content Section
+       ========================================== -->
+  <section class="section" style="padding-top: 150px;">
+    <div class="container">
+      <div class="contact-grid">
+        
+        <!-- Contact Meta Information -->
+        <div class="contact-meta">
+          <span class="work-tag">Get in Touch</span>
+          <h3>Let's create<br>something epic.</h3>
+          <p>3D 인터랙티브 그래픽 웹개발, 프리미엄 UI/UX 기획 및 패키지 브랜딩에 이르기까지 차별화된 결과를 원하신다면 연락해 주세요.</p>
+          
+          <div class="contact-details">
+            <!-- Email -->
+            <div class="contact-detail-item">
+              <div class="contact-icon">✉</div>
+              <div>
+                <p style="font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase;">Email</p>
+                <p style="font-weight: 600;">hello@wilo.xxxx</p>
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="contact-detail-item">
+              <div class="contact-icon">☏</div>
+              <div>
+                <p style="font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase;">Call</p>
+                <p style="font-weight: 600;">02-xxxx-xxxx</p>
+              </div>
+            </div>
+
+            <!-- Location -->
+            <div class="contact-detail-item">
+              <div class="contact-icon">⚲</div>
+              <div>
+                <p style="font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase;">Studio Location</p>
+                <p style="font-weight: 600;">서울특별시 마포구 xxxx</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Glowing Input Form -->
+        <form class="contact-form" onsubmit="alert('문의 신청이 발송되었습니다! (데모 피드백 완료)'); return false;">
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="name">성함 / 기업명</label>
+              <input type="text" id="name" placeholder="홍길동" required>
+            </div>
+            <div class="form-group">
+              <label for="email">이메일 주소</label>
+              <input type="email" id="email" placeholder="example@email.com" required>
+            </div>
+          </div>
+
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="project-type">프로젝트 분야</label>
+              <select id="project-type" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--glass-border); padding: 1rem; border-radius: 10px; color: var(--text-main); font-family: var(--font-family); font-size: 0.95rem;" required>
+                <option value="" disabled selected style="background-color: var(--bg-dark);">선택해 주세요</option>
+                <option value="3d-web" style="background-color: var(--bg-dark);">3D WebGL 웹사이트 개발</option>
+                <option value="uiux" style="background-color: var(--bg-dark);">모바일/웹 UI & UX 설계</option>
+                <option value="branding" style="background-color: var(--bg-dark);">종합 브랜드 C.I / 패키징</option>
+                <option value="other" style="background-color: var(--bg-dark);">기타 디자인 의뢰</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="budget">희망 예산 범위</label>
+              <select id="budget" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--glass-border); padding: 1rem; border-radius: 10px; color: var(--text-main); font-family: var(--font-family); font-size: 0.95rem;" required>
+                <option value="" disabled selected style="background-color: var(--bg-dark);">선택해 주세요</option>
+                <option value="under-5m" style="background-color: var(--bg-dark);">500만원 이하</option>
+                <option value="5m-15m" style="background-color: var(--bg-dark);">500만원 ~ 1,500만원</option>
+                <option value="above-15m" style="background-color: var(--bg-dark);">1,500만원 이상</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">프로젝트 세부 요약</label>
+            <textarea id="message" placeholder="브랜드 설명, 원하시는 래퍼런스 링크, 주요 화면 기획 범위 등을 기재해 주시면 신속한 견적 확인이 가능합니다." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-neon" style="border: none; border-radius: 10px; width: 100%; display: flex; justify-content: center; cursor: pointer;">프로젝트 의뢰 전송하기</button>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       3. Global Footer
+       ========================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="logo footer-logo" style="margin-bottom: 2rem;">Wilo Studio<span></span></div>
+      <ul class="footer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="work.html">Works</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <p>&copy; 2026 Wilo Studio. All Rights Reserved. Designed by Premium 3D Portfolio Builder.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

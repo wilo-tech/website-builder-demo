@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Wilo | Premium Specialty Coffee Shop</title>
+  <meta name="description" content="A premium specialty coffee experience. Relaxing space, freshly roasted beans, artisanal desserts, and cozy atmosphere.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       1. Global Header (Navigation)
+       ========================================== -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">Café Wilo<span>.</span></a>
+      
+      <button class="hamburger" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav>
+        <ul class="nav-links">
+          <li class="nav-item"><a href="index.html">Home</a></li>
+          <li class="nav-item"><a href="menu.html">Menu</a></li>
+          <li class="nav-item"><a href="about.html">Story & Location</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       2. Hero Section (With Cappuccino visual)
+       ========================================== -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&q=80&w=1200" alt="Café Wilo Interior">
+    </div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <p class="hero-tagline">Where time slows down</p>
+        <h1 class="hero-title">Where Warmth<br>Lingers, Wilo</h1>
+        <p class="hero-description">A premium specialty coffee shop combining meticulously selected single-origin beans, freshly baked desserts, and an inviting, cozy space.</p>
+        <div class="hero-btns">
+          <a href="menu.html" class="btn btn-primary">View Menu</a>
+          <a href="about.html" class="btn btn-outline" style="color: var(--bg-primary); border-color: var(--bg-primary);">Find Us</a>
+        </div>
+      </div>
+
+      <!-- Interactive Cappuccino Latte Art Cup Component -->
+      <div class="hero-interactive">
+        <div class="coffee-cup-container">
+          <div class="coffee-cup-3d">
+            <div class="coffee-fluid">
+              <canvas id="latte-canvas" width="260" height="260"></canvas>
+            </div>
+            <div class="cup-handle"></div>
+          </div>
+          <div class="cup-shadow"></div>
+          <span class="interaction-hint">Hover over the cup to scatter the cocoa powder</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       3. Brand Introduction Section
+       ========================================== -->
+  <section class="section">
+    <div class="container">
+      <div class="intro-grid">
+        <div class="intro-image-wrapper">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=600" alt="Pouring Coffee at Café Wilo">
+        </div>
+        <div class="intro-text-content">
+          <p class="section-subtitle" style="text-align: left; margin-bottom: 1rem;">Our Philosophy</p>
+          <h3>Crafting Moments<br>in Every Cup</h3>
+          <p>Café Wilo is more than just a place for drinks; it is a sanctuary designed to help you escape the daily hustle and enjoy genuine relaxation. We offer freshly roasted beans and cozy music that fills our space.</p>
+          <p>Find your own serene moments at Wilo, where time flows at a slower pace.</p>
+          <a href="about.html" class="btn btn-outline">Our Story</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       4. Signature Menu Section
+       ========================================== -->
+  <section class="section" style="background-color: var(--bg-secondary);">
+    <div class="container">
+      <h2 class="section-title">Signature Menu</h2>
+      <p class="section-subtitle">Explore the signature creations of Café Wilo</p>
+
+      <div class="signature-grid">
+        <!-- Item 1 -->
+        <div class="signature-card">
+          <div class="sig-image">
+            <img src="https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&q=80&w=500" alt="Wilo Einspänner">
+          </div>
+          <div class="sig-content">
+            <h4 class="sig-title">Wilo Einspänner</h4>
+            <p class="sig-price">₩6,500</p>
+            <p class="sig-desc">Double ristretto espresso topped with our house-made roasted almond cream for a rich, nutty texture.</p>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="signature-card">
+          <div class="sig-image">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&q=80&w=500" alt="Brown Cheese Croffle">
+          </div>
+          <div class="sig-content">
+            <h4 class="sig-title">Brown Cheese Croffle</h4>
+            <p class="sig-price">₩9,000</p>
+            <p class="sig-desc">Freshly baked butter croffle topped with premium vanilla bean ice cream and a generous shaving of savory Norwegian brown cheese.</p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="signature-card">
+          <div class="sig-image">
+            <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80&w=500" alt="Peach Hibiscus Ade">
+          </div>
+          <div class="sig-content">
+            <h4 class="sig-title">Peach Hibiscus Ade</h4>
+            <p class="sig-price">₩6,000</p>
+            <p class="sig-desc">Sparkling water infused with our organic hand-brewed peach syrup and blended with ruby-red hibiscus tea.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       5. Call To Action (Banner)
+       ========================================== -->
+  <section class="cta-banner">
+    <h2>Moments Filled with Rich Coffee Aroma</h2>
+    <p>Escape the rush of today and share a serene moment at Wilo. Group reservations and spatial bookings are welcome.</p>
+    <a href="about.html" class="btn btn-primary" style="background-color: var(--accent-gold); color: var(--text-light);">Book a Table</a>
+  </section>
+
+  <!-- ==========================================
+       6. Footer Section
+       ========================================== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-info">
+        <h3 class="footer-logo">Café Wilo<span>.</span></h3>
+        <p>A tranquil sanctuary where warmth lingers. We offer the finest specialty coffee and spaces for relaxation.</p>
+      </div>
+      <div>
+        <h4 class="footer-title">Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">Story & Location</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-title">Hours & Contact</h4>
+        <ul class="footer-contact">
+          <li><strong>Daily:</strong> 10:00 - 22:00</li>
+          <li><strong>Address:</strong> Mapo-gu, Seoul, Republic of Korea</li>
+          <li><strong>Inquiry:</strong> +82-2-xxxx-xxxx</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Café Wilo. All Rights Reserved. Created by Kmong Portfolio Template.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

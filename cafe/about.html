@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Wilo | Story & Location</title>
+  <meta name="description" content="Discover our brand philosophy, roasting story, location instructions, and booking inquiries.">
+  <link rel="stylesheet" href="style.css">
+  <!-- Naver Map API Script -->
+  <script type="text/javascript" src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpClientId=KIERPGXQe2fEJW21vSSg"></script>
+</head>
+<body>
+
+  <!-- ==========================================
+       1. Global Header (Navigation)
+       ========================================== -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">Café Wilo<span>.</span></a>
+      
+      <button class="hamburger" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav>
+        <ul class="nav-links">
+          <li class="nav-item"><a href="index.html">Home</a></li>
+          <li class="nav-item"><a href="menu.html">Menu</a></li>
+          <li class="nav-item"><a href="about.html">Story & Location</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       2. Hero Header Section
+       ========================================== -->
+  <section class="about-hero">
+    <div class="container">
+      <h1>Story & Location</h1>
+      <p>Beyond a simple cup of coffee, we share spatial comfort and absolute relaxation.</p>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       3. Brand Philosophy & Timeline
+       ========================================== -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Brand Story</h2>
+      <p class="section-subtitle">Our journey, our roots, and our philosophy</p>
+
+      <div class="timeline">
+        <!-- Timeline Item 1 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2020</div>
+          <h4 class="timeline-title">Beginning of a Small Alleyway Cafe</h4>
+          <p class="timeline-desc">Started in a quiet alley of Hapjeong-dong, Mapo-gu with just three tables. With a single vision to build "a place to return to every day," we brewed espresso with absolute care.</p>
+        </div>
+
+        <!-- Timeline Item 2 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2022</div>
+          <h4 class="timeline-title">Opening the Roasting Lab</h4>
+          <p class="timeline-desc">To ensure consistent quality and distinctive aroma profiles, we began sourcing green specialty beans directly and roasting them daily at our laboratory.</p>
+        </div>
+
+        <!-- Timeline Item 3 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2024</div>
+          <h4 class="timeline-title">Renovation and Brand Extension</h4>
+          <p class="timeline-desc">Renovated completely with warm, modern plant aesthetics mixed with glassmorphism to allow more visitors to unwind and relax, finalizing the present-day Wilo space.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       4. Location & Contact Details
+       ========================================== -->
+  <section class="section" style="background-color: var(--bg-secondary);">
+    <div class="container">
+      <h2 class="section-title">How To Find Us</h2>
+      <p class="section-subtitle">Visit us and experience Wilo in person</p>
+
+      <div class="location-grid">
+        <!-- Naver Map Container -->
+        <div id="map" class="map-container"></div>
+
+        <!-- Location Information -->
+        <div class="location-details">
+          <div class="info-item">
+            <div class="info-label">Address</div>
+            <div class="info-value">Mapo-gu, Seoul, Republic of Korea</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Subway</div>
+            <div class="info-value">
+              3-minute walk from Sangsu Station (Line 6) Exit 2
+              <span>Walk 200m straight toward Hongdae and find us on the left</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Parking</div>
+            <div class="info-value">
+              Complimentary parking available in our private lot
+              <span>Alternative parking at nearby public lots (1-hour validation provided)</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Contact</div>
+            <div class="info-value">
+              +82-2-xxxx-xxxx
+              <span>wilo@example.com</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       5. Contact & Booking Form Section
+       ========================================== -->
+  <section class="section contact-section">
+    <div class="container">
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="section-subtitle">Send us messages for group bookings, studio inquiries, or partnerships</p>
+
+      <div class="contact-container">
+        <form class="contact-form">
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="name">Your Name / Organization</label>
+              <input type="text" id="name" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="contact">Contact Number</label>
+              <input type="tel" id="contact" placeholder="+82-10-xxxx-xxxx" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="example@email.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="purpose">Inquiry Purpose</label>
+            <input type="text" id="purpose" placeholder="Table Booking, Roasting Supply, Partnerships, etc." required>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Inquiry Details</label>
+            <textarea id="message" placeholder="Please describe your request in detail. We will get back to you within 24 hours of business hours." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; border: none;">Submit Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       6. Footer Section
+       ========================================== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-info">
+        <h3 class="footer-logo">Café Wilo<span>.</span></h3>
+        <p>A tranquil sanctuary where warmth lingers. We offer the finest specialty coffee and spaces for relaxation.</p>
+      </div>
+      <div>
+        <h4 class="footer-title">Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">Story & Location</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-title">Hours & Contact</h4>
+        <ul class="footer-contact">
+          <li><strong>Daily:</strong> 10:00 - 22:00</li>
+          <li><strong>Address:</strong> Mapo-gu, Seoul, Republic of Korea</li>
+          <li><strong>Inquiry:</strong> +82-2-xxxx-xxxx</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Café Wilo. All Rights Reserved. Created by Kmong Portfolio Template.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

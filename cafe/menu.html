@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Wilo | Menu</title>
+  <meta name="description" content="Explore Café Wilo's signature drinks, specialty coffee beans, and homemade desserts.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       1. Global Header (Navigation)
+       ========================================== -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">Café Wilo<span>.</span></a>
+      
+      <button class="hamburger" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav>
+        <ul class="nav-links">
+          <li class="nav-item"><a href="index.html">Home</a></li>
+          <li class="nav-item"><a href="menu.html">Menu</a></li>
+          <li class="nav-item"><a href="about.html">Story & Location</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       2. Menu Header Section
+       ========================================== -->
+  <section class="menu-header">
+    <div class="container">
+      <h1>Our Menu</h1>
+      <p>Meticulously prepared with fresh local ingredients and professional craft, we present Wilo's premium menus.</p>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       3. Bento Grid: Season Specials
+       ========================================== -->
+  <section class="section bento-section">
+    <div class="container">
+      <h2 class="section-title">Season Specials</h2>
+      <p class="section-subtitle">Exclusive limited editions crafted for this season</p>
+
+      <div class="bento-grid">
+        <!-- Bento Item 1: Double Width/Height -->
+        <div class="bento-item bento-1">
+          <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=600" alt="Master Latte Art">
+          <div class="bento-text">
+            <span class="bento-tag">Roastery Limit</span>
+            <h3 class="bento-title">Ethiopia Single Origin Latte</h3>
+            <p class="bento-desc">Velvety latte highlighting the floral aromas of Ethiopia Yirgacheffe G1 beans</p>
+          </div>
+        </div>
+
+        <!-- Bento Item 2: Vertical Double -->
+        <div class="bento-item bento-2">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=400" alt="Cold Brew Extracting">
+          <div class="bento-text">
+            <span class="bento-tag">Cold Brew</span>
+            <h3 class="bento-title">Signature Dutch Coffee on the Rocks</h3>
+            <p class="bento-desc">Specialty cold brew coffee dripped slowly for 24 hours at low temperature, offering wine-like complex notes</p>
+          </div>
+        </div>
+
+        <!-- Bento Item 3: Standard -->
+        <div class="bento-item bento-3">
+          <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&q=80&w=400" alt="Butter Scones">
+          <div class="bento-text">
+            <span class="bento-tag">Daily Bakery</span>
+            <h3 class="bento-title">Fig Earl Grey Scone</h3>
+            <p class="bento-desc">Harmony of aromatic organic bergamot tea and sweet dried figs</p>
+          </div>
+        </div>
+
+        <!-- Bento Item 4: Horizontal Double -->
+        <div class="bento-item bento-4">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=600" alt="Premium Chocolate Cake">
+          <div class="bento-text">
+            <span class="bento-tag">Dessert Limit</span>
+            <h3 class="bento-title">Deep Valrhona Ganache Cake</h3>
+            <p class="bento-desc">Fudge cake melting French Valrhona chocolate in a golden ratio for a rich, chewy texture</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       4. Filterable Menu List
+       ========================================== -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">All Menu</h2>
+      <p class="section-subtitle">The complete coffee, beverage, and dessert selections at Café Wilo</p>
+
+      <!-- Category Tabs -->
+      <div class="filter-container">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="coffee">Coffee</button>
+        <button class="filter-btn" data-filter="beverage">Beverage</button>
+        <button class="filter-btn" data-filter="dessert">Dessert</button>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="menu-grid">
+        <!-- Item 1: Coffee -->
+        <div class="menu-card" data-category="coffee">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=400" alt="Espresso Americano">
+          </div>
+          <div class="menu-info">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Classic Americano</h4>
+              <span class="menu-card-price">₩4,500</span>
+            </div>
+            <p class="menu-card-desc">A balanced cup combining nutty undertones and cacao bittersweet finish, perfect for your everyday ritual.</p>
+          </div>
+        </div>
+
+        <!-- Item 2: Coffee -->
+        <div class="menu-card" data-category="coffee">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=400" alt="Cafe Latte">
+          </div>
+          <div class="menu-info">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Flat White / Latte</h4>
+              <span class="menu-card-price">₩5,000</span>
+            </div>
+            <p class="menu-card-desc">Silky milk foam integrated with rich espresso double shot, highlighting caramelized sweetness.</p>
+          </div>
+        </div>
+
+        <!-- Item 3: Coffee (Signature) -->
+        <div class="menu-card" data-category="coffee">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&q=80&w=400" alt="Wilo Einspänner">
+          </div>
+          <div class="menu-info">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Wilo Einspänner [Sig]</h4>
+              <span class="menu-card-price">₩6,500</span>
+            </div>
+            <p class="menu-card-desc">Double ristretto topped with roasted almond nut cream, finished with sweet cocoa powder.</p>
+          </div>
+        </div>
+
+        <!-- Item 4: Beverage (Signature) -->
+        <div class="menu-card" data-category="beverage">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80&w=400" alt="Peach Hibiscus Ade">
+          </div>
+          <div class="menu-info">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Peach Hibiscus Ade [Sig]</h4>
+              <span class="menu-card-price">₩6,000</span>
+            </div>
+            <p class="menu-card-desc">Refreshing sparkling water infused with hand-brewed nectarine peach syrup and ruby-red organic hibiscus tea.</p>
+          </div>
+        </div>
+
+        <!-- Item 5: Beverage -->
+        <div class="menu-card" data-category="beverage">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&q=80&w=400" alt="Kyoto Matcha Latte">
+          </div>
+          <div class="menu-info">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Jeju Premium Matcha Latte</h4>
+              <span class="menu-card-price">₩5,500</span>
+            </div>
+            <p class="menu-card-desc">Rich milk mixed with shade-grown organic Jeju matcha green tea powder, balancing organic bitterness and sweet creaminess.</p>
+          </div>
+        </div>
+
+        <!-- Item 6: Beverage -->
+        <div class="menu-card" data-category="beverage">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1553787499-6f9133860278?auto=format&fit=crop&q=80&w=400" alt="Real Strawberry Milk">
+          </div>
+          <div class="menu-info">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Real Strawberry Milk</h4>
+              <span class="menu-card-price">₩6,000</span>
+            </div>
+            <p class="menu-card-desc">Season best-seller blending 100% local fresh strawberries with organic milk, retaining rich fruit chunks.</p>
+          </div>
+        </div>
+
+        <!-- Item 7: Dessert (Signature) -->
+        <div class="menu-card" data-category="dessert">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&q=80&w=400" alt="Brown Cheese Croffle">
+          </div>
+          <div class="menu-info">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Brown Cheese Croffle [Sig]</h4>
+              <span class="menu-card-price">₩9,000</span>
+            </div>
+            <p class="menu-card-desc">Freshly pressed Belgian butter croffle topped with vanilla bean gelato and savory Norwegian brown cheese.</p>
+          </div>
+        </div>
+
+        <!-- Item 8: Dessert -->
+        <div class="menu-card" data-category="dessert">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&q=80&w=400" alt="Butter Scones">
+          </div>
+          <div class="menu-info">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Classic Gourmet Butter Scone</h4>
+              <span class="menu-card-price">₩4,000</span>
+            </div>
+            <p class="menu-card-desc">Traditional British scone made with French Elle & Vire gourmet butter, crispy outside and soft inside.</p>
+          </div>
+        </div>
+
+        <!-- Item 9: Dessert -->
+        <div class="menu-card" data-category="dessert">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=400" alt="Valrhona Gateau Chocolat">
+          </div>
+          <div class="menu-info">
+            <div class="menu-card-header">
+              <h4 class="menu-card-title">Chocolate Gateau Cake</h4>
+              <span class="menu-card-price">₩7,500</span>
+            </div>
+            <p class="menu-card-desc">Low-flour fudge cake packed with real Belgian dark chocolate couverture, rich and dense like a mud cake.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       5. Footer Section
+       ========================================== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-info">
+        <h3 class="footer-logo">Café Wilo<span>.</span></h3>
+        <p>A tranquil sanctuary where warmth lingers. We offer the finest specialty coffee and spaces for relaxation.</p>
+      </div>
+      <div>
+        <h4 class="footer-title">Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">Story & Location</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-title">Hours & Contact</h4>
+        <ul class="footer-contact">
+          <li><strong>Daily:</strong> 10:00 - 22:00</li>
+          <li><strong>Address:</strong> Mapo-gu, Seoul, Republic of Korea</li>
+          <li><strong>Inquiry:</strong> +82-2-xxxx-xxxx</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Café Wilo. All Rights Reserved. Created by Kmong Portfolio Template.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

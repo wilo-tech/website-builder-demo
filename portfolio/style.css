@@ -1,0 +1,784 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&display=swap');
+
+/* ==========================================
+   1. Design System & CSS Variables
+   ========================================== */
+:root {
+  --font-family: 'Outfit', sans-serif;
+  
+  /* Modern Dark HSL Colors */
+  --bg-dark: hsl(225, 25%, 5%);
+  --bg-card: rgba(255, 255, 255, 0.02);
+  --bg-card-hover: rgba(255, 255, 255, 0.06);
+  
+  --text-main: hsl(210, 20%, 98%);
+  --text-muted: hsl(215, 15%, 65%);
+  --text-dim: hsl(215, 10%, 40%);
+  
+  /* Neon Accent Gradients */
+  --accent-cyan: hsl(185, 100%, 50%);
+  --accent-purple: hsl(275, 100%, 60%);
+  --accent-glow: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+  
+  /* Glassmorphism Settings */
+  --glass-border: rgba(255, 255, 255, 0.07);
+  --glass-border-hover: rgba(255, 255, 255, 0.15);
+  --glass-shadow: rgba(0, 0, 0, 0.4);
+  
+  --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.2s ease;
+}
+
+/* ==========================================
+   2. Reset & Core Styling
+   ========================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-dark);
+}
+
+body {
+  font-family: var(--font-family);
+  color: var(--text-main);
+  background-color: var(--bg-dark);
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cyan);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-fast);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ==========================================
+   3. Glassmorphic Header (Navigation)
+   ========================================== --> */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: rgba(5, 6, 10, 0.4);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--glass-border);
+  transition: var(--transition-smooth);
+}
+
+.header.scrolled {
+  padding: 0.8rem 0;
+  background-color: rgba(5, 6, 10, 0.8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80px;
+  transition: var(--transition-smooth);
+}
+
+.header.scrolled .nav-container {
+  height: 60px;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  background: var(--accent-glow);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.logo span {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-glow);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-item a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  position: relative;
+  padding: 0.5rem 0;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.nav-item a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent-glow);
+  transition: var(--transition-smooth);
+}
+
+.nav-item a:hover {
+  color: var(--text-main);
+}
+
+.nav-item a:hover::after {
+  width: 100%;
+}
+
+/* Hamburger mobile button */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+.hamburger span {
+  display: block;
+  width: 25px;
+  height: 2px;
+  background-color: var(--text-main);
+  margin-bottom: 5px;
+  transition: var(--transition-smooth);
+}
+
+/* ==========================================
+   4. Interactive 3D Canvas / Background Glow
+   ========================================== */
+.radial-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 242, 254, 0.08) 0%, rgba(161, 84, 242, 0.02) 60%, transparent 100%);
+  top: -100px;
+  right: -100px;
+  z-index: -1;
+  pointer-events: none;
+  animation: floatGlow 15s infinite ease-in-out alternate;
+}
+
+.radial-glow-left {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(161, 84, 242, 0.06) 0%, rgba(0, 242, 254, 0.01) 50%, transparent 100%);
+  bottom: 10%;
+  left: -200px;
+  z-index: -1;
+  pointer-events: none;
+  animation: floatGlow 12s infinite ease-in-out alternate-reverse;
+}
+
+@keyframes floatGlow {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(50px, 80px) scale(1.15); }
+}
+
+/* ==========================================
+   5. Hero Section (3D perspective)
+   ========================================== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-top: 100px;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4rem;
+}
+
+.hero-text h1 {
+  font-size: 4.5rem;
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  margin-bottom: 1.5rem;
+}
+
+.hero-text h1 span.gradient-text {
+  background: var(--accent-glow);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-text p {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+  max-width: 500px;
+}
+
+/* Premium Buttons */
+.btn-neon {
+  display: inline-flex;
+  align-items: center;
+  padding: 1rem 2.2rem;
+  background: var(--accent-glow);
+  color: #05060a;
+  font-weight: 700;
+  border-radius: 50px;
+  box-shadow: 0 10px 30px rgba(0, 242, 254, 0.35);
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.btn-neon:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 242, 254, 0.5);
+  color: #000;
+}
+
+.btn-glass {
+  display: inline-flex;
+  align-items: center;
+  padding: 1rem 2.2rem;
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--text-main);
+  font-weight: 600;
+  border-radius: 50px;
+  font-size: 1rem;
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.btn-glass:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: var(--glass-border-hover);
+  transform: translateY(-3px);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1.5rem;
+}
+
+/* 3D Rotating Card Container */
+.hero-3d-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px; /* [3D 효과 핵심] 입체감을 부여하는 원근 원 깊이축 설정 */
+  position: relative;
+  height: 500px;
+}
+
+/* 마우스 트래킹을 수신하여 JS로 회전시킬 3D 카드 외형 뼈대 */
+.card-3d-wrapper {
+  width: 320px;
+  height: 440px;
+  transform-style: preserve-3d; /* 자식 요소들이 같은 3D 공간에 입체적으로 적층되게 함 */
+  transition: transform 0.15s ease-out; /* 회전 시 미세한 감쇠 반응 속도 조절 */
+  cursor: grab;
+  position: relative;
+}
+
+.card-3d-wrapper:active {
+  cursor: grabbing;
+}
+
+/* 반투명 유리 질감을 묘사한 글래스모피즘 3D 카드 본체 */
+.card-3d {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 2.5rem;
+  backdrop-filter: blur(25px); /* 배경 흐림 블러 처리 */
+  -webkit-backdrop-filter: blur(25px);
+  box-shadow: 0 30px 60px var(--glass-shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform-style: preserve-3d; /* 내부 칩, 글자가 카드 표면 위로 떠오를 수 있도록 3D 유지 */
+}
+
+/* 네온 글로우 외곽선 효과 */
+.card-3d::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 20px;
+  padding: 1.5px;
+  background: linear-gradient(135deg, rgba(0, 242, 254, 0.4) 0%, rgba(161, 84, 242, 0) 50%, rgba(161, 84, 242, 0.4) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Float element inside 3D Card */
+.card-3d-chip {
+  width: 50px;
+  height: 50px;
+  background: var(--accent-glow);
+  border-radius: 12px;
+  transform: translateZ(60px); /* Floats in front */
+  box-shadow: 0 10px 25px rgba(0, 242, 254, 0.3);
+}
+
+.card-3d-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+  transform: translateZ(50px);
+}
+
+.card-3d-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transform: translateZ(40px);
+}
+
+.card-3d-designer {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent-cyan);
+}
+
+.card-3d-year {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Floating background particles behind 3D Card */
+.particle-3d {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle, rgba(0, 242, 254, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(5px);
+}
+
+.p1 { top: 10%; left: 5%; transform: translateZ(-50px); animation: floating 6s infinite ease-in-out; }
+.p2 { bottom: 15%; right: 10%; transform: translateZ(80px); animation: floating 8s infinite ease-in-out alternate; }
+
+@keyframes floating {
+  0% { transform: translateY(0) translateZ(-50px); }
+  50% { transform: translateY(-15px) translateZ(-50px); }
+  100% { transform: translateY(0) translateZ(-50px); }
+}
+
+/* ==========================================
+   6. Work Showcase Section (3D Tilt Grid)
+   ========================================== */
+.section {
+  padding: 8rem 0;
+  position: relative;
+}
+
+.section-header {
+  margin-bottom: 4.5rem;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 2.8rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+}
+
+.section-desc {
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+}
+
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+/* Card Perspective Wrapper */
+.tilt-card-parent {
+  perspective: 1000px;
+}
+
+/* 3D tilt work card */
+.work-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s, background-color 0.3s;
+  cursor: pointer;
+}
+
+.work-card:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--glass-border-hover);
+}
+
+.work-img-box {
+  width: 100%;
+  height: 240px;
+  overflow: hidden;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.work-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-smooth);
+}
+
+.work-card:hover .work-img-box img {
+  transform: scale(1.08);
+}
+
+.work-img-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, rgba(5, 6, 10, 0.8));
+  opacity: 0.8;
+}
+
+.work-info {
+  padding: 2rem;
+  transform-style: preserve-3d;
+}
+
+.work-tag {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  margin-bottom: 0.8rem;
+  display: inline-block;
+  transform: translateZ(20px);
+}
+
+.work-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.8rem;
+  transform: translateZ(30px);
+}
+
+.work-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  transform: translateZ(10px);
+}
+
+/* ==========================================
+   7. Brand Collaboration Section
+   ========================================== */
+.brand-section {
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 4rem 0;
+  background-color: rgba(255, 255, 255, 0.01);
+}
+
+.brand-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  opacity: 0.5;
+}
+
+.brand-item {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  transition: var(--transition-fast);
+  cursor: default;
+}
+
+.brand-item:hover {
+  color: var(--text-main);
+  opacity: 1;
+}
+
+/* ==========================================
+   8. Contact Form (Neon query box)
+   ========================================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.contact-meta h3 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.contact-meta p {
+  color: var(--text-muted);
+  margin-bottom: 3rem;
+  max-width: 400px;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  font-size: 1rem;
+}
+
+.contact-icon {
+  width: 44px;
+  height: 44px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-cyan);
+}
+
+/* Glow input fields */
+.contact-form {
+  background-color: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  padding: 3rem;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  box-shadow: 0 20px 40px var(--glass-shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-form::before {
+  content: '';
+  position: absolute;
+  top: -150px;
+  right: -150px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(161, 84, 242, 0.1) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.form-group-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.form-group input,
+.form-group textarea {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--glass-border);
+  padding: 1rem;
+  border-radius: 10px;
+  color: var(--text-main);
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  transition: var(--transition-fast);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* ==========================================
+   9. Footer Section
+   ========================================== */
+.footer {
+  border-top: 1px solid var(--glass-border);
+  padding: 4rem 0;
+  text-align: center;
+  background-color: rgba(5, 6, 10, 0.6);
+}
+
+.footer-logo {
+  margin-bottom: 1.5rem;
+  justify-content: center;
+}
+
+.footer p {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  margin-top: 1.5rem;
+}
+
+.footer-nav {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  list-style: none;
+  margin-bottom: 2rem;
+}
+
+.footer-nav a {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.footer-nav a:hover {
+  color: var(--accent-cyan);
+}
+
+/* ==========================================
+   10. Mobile Responsiveness (Responsive design)
+   ========================================== */
+@media (max-width: 992px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    text-align: center;
+  }
+  
+  .hero-text h1 {
+    font-size: 3.5rem;
+  }
+  
+  .hero-text p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .hero-actions {
+    justify-content: center;
+  }
+  
+  .showcase-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none; /* In production: mobile menu handling */
+  }
+  
+  .hamburger {
+    display: block;
+  }
+  
+  .showcase-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-group-row {
+    grid-template-columns: 1fr;
+  }
+}
