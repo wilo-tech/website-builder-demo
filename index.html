@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wilo Creative Studio | Premium Web Template Hub</title>
+  <meta name="description" content="Explore our curated collection of premium web templates featuring 3D interactions, client CMS systems, and elegant layouts.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #05060b;
+      --card-bg: rgba(255, 255, 255, 0.02);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent-purple: #9d4edd;
+      --accent-cyan: #00f5d4;
+      --accent-gold: #d4a373;
+      --accent-coral: #ff7096;
+      --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* Cosmic Background Neon Gradients */
+    body::before {
+      content: '';
+      position: absolute;
+      top: -10%;
+      left: -10%;
+      width: 50%;
+      height: 50%;
+      background: radial-gradient(circle, rgba(157, 78, 221, 0.15) 0%, transparent 70%);
+      z-index: -1;
+      pointer-events: none;
+    }
+    body::after {
+      content: '';
+      position: absolute;
+      bottom: -10%;
+      right: -10%;
+      width: 50%;
+      height: 50%;
+      background: radial-gradient(circle, rgba(0, 245, 212, 0.1) 0%, transparent 70%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      width: 100%;
+    }
+
+    /* Header styling */
+    header {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    .logo {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .logo span {
+      color: var(--accent-cyan);
+      -webkit-text-fill-color: var(--accent-cyan);
+    }
+
+    header h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.03em;
+    }
+
+    header p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Template Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 3rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Color thematic glows for each card on hover */
+    .card:nth-child(1):hover {
+      border-color: rgba(212, 163, 115, 0.4);
+      box-shadow: 0 20px 40px rgba(212, 163, 115, 0.05);
+      transform: translateY(-8px);
+    }
+    .card:nth-child(2):hover {
+      border-color: rgba(0, 245, 212, 0.3);
+      box-shadow: 0 20px 40px rgba(0, 245, 212, 0.03);
+      transform: translateY(-8px);
+    }
+    .card:nth-child(3):hover {
+      border-color: rgba(157, 78, 221, 0.4);
+      box-shadow: 0 20px 40px rgba(157, 78, 221, 0.05);
+      transform: translateY(-8px);
+    }
+    .card:nth-child(4):hover {
+      border-color: rgba(255, 112, 150, 0.4);
+      box-shadow: 0 20px 40px rgba(255, 112, 150, 0.05);
+      transform: translateY(-8px);
+    }
+
+    .card-category {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .card:nth-child(1) .card-category { color: var(--accent-gold); }
+    .card:nth-child(2) .card-category { color: var(--accent-cyan); }
+    .card:nth-child(3) .card-category { color: var(--accent-purple); }
+    .card:nth-child(4) .card-category { color: var(--accent-coral); }
+
+    .card-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Premium buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.1rem 2rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .card:nth-child(1) .btn {
+      background-color: var(--accent-gold);
+      color: #3d2314;
+    }
+    .card:nth-child(2) .btn {
+      background-color: var(--accent-cyan);
+      color: #05060b;
+    }
+    .card:nth-child(3) .btn {
+      background-color: var(--accent-purple);
+      color: #ffffff;
+    }
+    .card:nth-child(4) .btn {
+      background-color: var(--accent-coral);
+      color: #ffffff;
+    }
+
+    .btn:hover {
+      transform: scale(1.02);
+      filter: brightness(1.1);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    /* Footer styling */
+    footer {
+      text-align: center;
+      padding: 3rem 0;
+      border-top: 1px solid var(--glass-border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="logo">Wilo Studio<span>.</span></div>
+      <h1>Premium Web Templates</h1>
+      <p>Click any card below to launch the live demo of our curated web templates featuring custom 3D mechanics and modern layouts.</p>
+    </header>
+
+    <div class="grid">
+      <!-- Card 1: Cafe -->
+      <div class="card">
+        <div>
+          <span class="card-category">Specialty Coffee Shop</span>
+          <h2 class="card-title">Café Wilo</h2>
+          <p class="card-desc">English version. Features a 3D-perspective cappuccino cup with a fluid cocoa powder stencil scattering animation on mouse hover.</p>
+        </div>
+        <a href="cafe/index.html" class="btn">Launch Cafe Demo &rarr;</a>
+      </div>
+
+      <!-- Card 2: Dental -->
+      <div class="card">
+        <div>
+          <span class="card-category">Medical & Clinic</span>
+          <h2 class="card-title">Wilo Dental</h2>
+          <p class="card-desc">Korean version. A clean clinic homepage with custom client CMS dashboard (password: 1234) running on LocalStorage.</p>
+        </div>
+        <a href="dental/index.html" class="btn">Launch Dental Demo &rarr;</a>
+      </div>
+
+      <!-- Card 3: Portfolio -->
+      <div class="card">
+        <div>
+          <span class="card-category">3D Creative Studio</span>
+          <h2 class="card-title">Wilo Studio</h2>
+          <p class="card-desc">English version. A high-end dark neon studio portfolio highlighting active 3D card tilts and multi-layered element parallax offsets.</p>
+        </div>
+        <a href="portfolio/index.html" class="btn">Launch Studio Demo &rarr;</a>
+      </div>
+
+      <!-- Card 4: Shop -->
+      <div class="card">
+        <div>
+          <span class="card-category">Apparel Store</span>
+          <h2 class="card-title">Wilo Atelier</h2>
+          <p class="card-desc">Korean version. Minimal fashion store grid catalog, color/size selection chips, and a real-time reactive shopping cart summation manager.</p>
+        </div>
+        <a href="shop/index.html" class="btn">Launch Atelier Demo &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Wilo Creative Studio. All Rights Reserved. Created by Kmong Portfolio Builder.</p>
+  </footer>
+
+</body>
+</html>
