@@ -1,312 +1,1223 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wilo Creative Studio | Premium Web Template Hub</title>
-  <meta name="description" content="Explore our curated collection of premium web templates featuring 3D interactions, client CMS systems, and elegant layouts.">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-dark: #05060b;
-      --card-bg: rgba(255, 255, 255, 0.02);
-      --glass-border: rgba(255, 255, 255, 0.08);
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
-      --accent-purple: #9d4edd;
-      --accent-cyan: #00f5d4;
-      --accent-gold: #d4a373;
-      --accent-coral: #ff7096;
-      --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
+  <title>와일로소프트 (WILOSOFT) | 홈페이지 · 웹앱 맞춤 제작 스튜디오</title>
+  <meta name="description" content="와일로소프트(WILOSOFT) — PC·모바일 반응형 홈페이지, 실전 CBT·예약 웹앱, 로그인·결제·관리자 페이지, 업무 자동화까지 기획부터 배포까지 직접 제작합니다.">
+  <meta name="theme-color" content="#081326">
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+  <!-- Open Graph (SNS / 메신저 공유 미리보기) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="와일로소프트 | WILOSOFT">
+  <meta property="og:title" content="와일로소프트 (WILOSOFT) | 홈페이지 · 웹앱 기획부터 배포까지">
+  <meta property="og:description" content="매장·병원·브랜드 홈페이지부터 로그인·결제·관리자 페이지, CBT 웹앱·업무 자동화까지 직접 만든 결과물로 보여드립니다.">
+  <meta property="og:locale" content="ko_KR">
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      overflow-x: hidden;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-    }
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-    /* Cosmic Background Neon Gradients */
-    body::before {
-      content: '';
-      position: absolute;
-      top: -10%;
-      left: -10%;
-      width: 50%;
-      height: 50%;
-      background: radial-gradient(circle, rgba(157, 78, 221, 0.15) 0%, transparent 70%);
-      z-index: -1;
-      pointer-events: none;
-    }
-    body::after {
-      content: '';
-      position: absolute;
-      bottom: -10%;
-      right: -10%;
-      width: 50%;
-      height: 50%;
-      background: radial-gradient(circle, rgba(0, 245, 212, 0.1) 0%, transparent 70%);
-      z-index: -1;
-      pointer-events: none;
-    }
+  <!-- Fonts: Pretendard (Korean UI) + Plus Jakarta Sans (Display / Numbers) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
 
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 4rem 2rem;
-      width: 100%;
-    }
-
-    /* Header styling */
-    header {
-      text-align: center;
-      margin-bottom: 5rem;
-    }
-
-    .logo {
-      font-family: 'Outfit', sans-serif;
-      font-size: 2.5rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 1rem;
-    }
-
-    .logo span {
-      color: var(--accent-cyan);
-      -webkit-text-fill-color: var(--accent-cyan);
-    }
-
-    header h1 {
-      font-family: 'Outfit', sans-serif;
-      font-size: 3.5rem;
-      font-weight: 700;
-      line-height: 1.15;
-      margin-bottom: 1.5rem;
-      letter-spacing: -0.03em;
-    }
-
-    header p {
-      font-size: 1.15rem;
-      color: var(--text-muted);
-      max-width: 600px;
-      margin: 0 auto;
-      line-height: 1.6;
-    }
-
-    /* Template Cards Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 2.5rem;
-      margin-bottom: 4rem;
-    }
-
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--glass-border);
-      border-radius: 24px;
-      padding: 3rem;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: var(--transition-smooth);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 100%);
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    /* Color thematic glows for each card on hover */
-    .card:nth-child(1):hover {
-      border-color: rgba(212, 163, 115, 0.4);
-      box-shadow: 0 20px 40px rgba(212, 163, 115, 0.05);
-      transform: translateY(-8px);
-    }
-    .card:nth-child(2):hover {
-      border-color: rgba(0, 245, 212, 0.3);
-      box-shadow: 0 20px 40px rgba(0, 245, 212, 0.03);
-      transform: translateY(-8px);
-    }
-    .card:nth-child(3):hover {
-      border-color: rgba(157, 78, 221, 0.4);
-      box-shadow: 0 20px 40px rgba(157, 78, 221, 0.05);
-      transform: translateY(-8px);
-    }
-    .card:nth-child(4):hover {
-      border-color: rgba(255, 112, 150, 0.4);
-      box-shadow: 0 20px 40px rgba(255, 112, 150, 0.05);
-      transform: translateY(-8px);
-    }
-
-    .card-category {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      font-weight: 600;
-      margin-bottom: 1rem;
-      display: inline-block;
-    }
-
-    .card:nth-child(1) .card-category { color: var(--accent-gold); }
-    .card:nth-child(2) .card-category { color: var(--accent-cyan); }
-    .card:nth-child(3) .card-category { color: var(--accent-purple); }
-    .card:nth-child(4) .card-category { color: var(--accent-coral); }
-
-    .card-title {
-      font-family: 'Outfit', sans-serif;
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-      letter-spacing: -0.01em;
-    }
-
-    .card-desc {
-      color: var(--text-muted);
-      font-size: 1rem;
-      line-height: 1.6;
-      margin-bottom: 2.5rem;
-    }
-
-    /* Premium buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.1rem 2rem;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      letter-spacing: 0.02em;
-      text-decoration: none;
-      transition: var(--transition-smooth);
-      cursor: pointer;
-      width: 100%;
-    }
-
-    .card:nth-child(1) .btn {
-      background-color: var(--accent-gold);
-      color: #3d2314;
-    }
-    .card:nth-child(2) .btn {
-      background-color: var(--accent-cyan);
-      color: #05060b;
-    }
-    .card:nth-child(3) .btn {
-      background-color: var(--accent-purple);
-      color: #ffffff;
-    }
-    .card:nth-child(4) .btn {
-      background-color: var(--accent-coral);
-      color: #ffffff;
-    }
-
-    .btn:hover {
-      transform: scale(1.02);
-      filter: brightness(1.1);
-      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-    }
-
-    /* Footer styling */
-    footer {
-      text-align: center;
-      padding: 3rem 0;
-      border-top: 1px solid var(--glass-border);
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 768px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
-      header h1 {
-        font-size: 2.5rem;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a href="#main" class="skip-link">본문으로 바로가기</a>
 
-  <div class="container">
-    <header>
-      <div class="logo">Wilo Studio<span>.</span></div>
-      <h1>Premium Web Templates</h1>
-      <p>Click any card below to launch the live demo of our curated web templates featuring custom 3D mechanics and modern layouts.</p>
-    </header>
+  <!-- =====================================================================
+       1. Global Sticky Header
+       ===================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="와일로소프트 홈으로 이동">
+        <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="hdr-logo-g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#3B82F6"/>
+              <stop offset="100%" stop-color="#1D4ED8"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="url(#hdr-logo-g)"/>
+          <path d="M13 21.5L21 43.5L29.5 25.5L38 43.5L46 21.5" fill="none" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="51.2" cy="42.5" r="4.3" fill="#2DD4BF"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-ko">와일로소프트<span class="dot">.</span></span>
+          <span class="brand-sep" aria-hidden="true"></span>
+          <span class="brand-en">WILOSOFT</span>
+        </span>
+      </a>
 
-    <div class="grid">
-      <!-- Card 1: Cafe -->
-      <div class="card">
-        <div>
-          <span class="card-category">Specialty Coffee Shop</span>
-          <h2 class="card-title">Café Wilo</h2>
-          <p class="card-desc">English version. Features a 3D-perspective cappuccino cup with a fluid cocoa powder stencil scattering animation on mouse hover.</p>
-        </div>
-        <a href="cafe/index.html" class="btn">Launch Cafe Demo &rarr;</a>
-      </div>
+      <nav class="nav-desktop" aria-label="주요 메뉴">
+        <a href="#services" class="nav-link">제작 분야</a>
+        <a href="#live-products" class="nav-link">운영 서비스</a>
+        <a href="#portfolio" class="nav-link">포트폴리오</a>
+        <a href="#process" class="nav-link">진행 절차</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
 
-      <!-- Card 2: Dental -->
-      <div class="card">
-        <div>
-          <span class="card-category">Medical & Clinic</span>
-          <h2 class="card-title">Wilo Dental</h2>
-          <p class="card-desc">Korean version. A clean clinic homepage with custom client CMS dashboard (password: 1234) running on LocalStorage.</p>
-        </div>
-        <a href="dental/index.html" class="btn">Launch Dental Demo &rarr;</a>
-      </div>
-
-      <!-- Card 3: Portfolio -->
-      <div class="card">
-        <div>
-          <span class="card-category">3D Creative Studio</span>
-          <h2 class="card-title">Wilo Studio</h2>
-          <p class="card-desc">English version. A high-end dark neon studio portfolio highlighting active 3D card tilts and multi-layered element parallax offsets.</p>
-        </div>
-        <a href="portfolio/index.html" class="btn">Launch Studio Demo &rarr;</a>
-      </div>
-
-      <!-- Card 4: Shop -->
-      <div class="card">
-        <div>
-          <span class="card-category">Apparel Store</span>
-          <h2 class="card-title">Wilo Atelier</h2>
-          <p class="card-desc">Korean version. Minimal fashion store grid catalog, color/size selection chips, and a real-time reactive shopping cart summation manager.</p>
-        </div>
-        <a href="shop/index.html" class="btn">Launch Atelier Demo &rarr;</a>
+      <div class="header-actions">
+        <a href="#contact" class="btn btn--primary btn--sm btn--header">
+          무료 상담 문의
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" hidden><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
       </div>
     </div>
-  </div>
+  </header>
 
-  <footer>
-    <p>&copy; 2026 Wilo Creative Studio. All Rights Reserved. Created by Kmong Portfolio Builder.</p>
+  <!-- Mobile Slide-Down Navigation -->
+  <nav class="mobile-menu" id="mobile-menu" aria-label="모바일 메뉴" hidden>
+    <ul class="mobile-menu-list">
+      <li><a href="#services" class="mobile-menu-link">제작 분야</a></li>
+      <li><a href="#live-products" class="mobile-menu-link">운영 서비스</a></li>
+      <li><a href="#portfolio" class="mobile-menu-link">포트폴리오</a></li>
+      <li><a href="#process" class="mobile-menu-link">진행 절차</a></li>
+      <li><a href="#faq" class="mobile-menu-link">자주 묻는 질문</a></li>
+    </ul>
+    <a href="#contact" class="btn btn--primary" style="width: 100%;">무료 상담 문의하기</a>
+    <a href="mailto:kimsh3784@gmail.com" class="mobile-menu-email">kimsh3784@gmail.com</a>
+  </nav>
+
+  <main id="main">
+    <!-- =====================================================================
+         2. Hero Section (Deep Navy Architectural Grid)
+         ===================================================================== -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left: Messaging & Actions -->
+          <div class="hero-content">
+            <div class="hero-status">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>신규 프로젝트 상담 가능 · 1:1 직접 개발</span>
+            </div>
+
+            <h1 class="hero-title">
+              홈페이지 · 웹앱<br>
+              <span class="hero-title-gradient">기획부터 배포까지</span>
+            </h1>
+
+            <p class="hero-lead">
+              매장·병원·브랜드 홈페이지부터 <strong>로그인·결제·관리자 페이지</strong>,
+              실전 CBT 웹앱과 업무 자동화까지 —
+              <strong>직접 만들고 운영 중인 결과물</strong>로 보여드립니다.
+            </p>
+
+            <div class="hero-cta">
+              <a href="#contact" class="btn btn--primary btn--lg">
+                무료 상담 문의하기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a href="#portfolio" class="btn btn--ghost-dark btn--lg">
+                포트폴리오 둘러보기
+              </a>
+            </div>
+
+            <ul class="hero-tags" aria-label="주요 제작 키워드">
+              <li class="hero-tag">#홈페이지 제작</li>
+              <li class="hero-tag">#웹앱 개발</li>
+              <li class="hero-tag">#관리자 CMS</li>
+              <li class="hero-tag">#결제 연동</li>
+              <li class="hero-tag">#업무 자동화</li>
+            </ul>
+
+            <p class="hero-note">
+              <span class="pulse-dot pulse-dot--orange" aria-hidden="true"></span>
+              <span>기획이 정리되지 않으셔도 <a href="#contact">이메일로 편하게 문의</a>해 주세요</span>
+            </p>
+          </div>
+
+          <!-- Right: Interactive Multi-Device Showcase -->
+          <div class="hero-stage">
+            <div class="stage-browser">
+              <div class="browser-chrome">
+                <div class="chrome-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="chrome-label">실제 제작·운영 화면 · SPI PASS</span>
+                <a href="https://www.j-testperp.com" target="_blank" rel="noopener noreferrer" class="chrome-live" title="SPI PASS 실제 사이트 열기">LIVE</a>
+              </div>
+
+              <div class="mini-spi">
+                <div class="mini-spi-nav">
+                  <span class="mini-spi-logo">SPI PASS <small>SPI3 · GAB · TG-WEB</small></span>
+                  <div class="mini-spi-nav-links" aria-hidden="true">
+                    <span>단원별 연습</span>
+                    <span>시험 가이드</span>
+                    <span>요금 안내</span>
+                    <span class="mini-spi-cta-pill">무료 모의고사</span>
+                  </div>
+                </div>
+
+                <div class="mini-spi-body">
+                  <div>
+                    <p class="mini-spi-eyebrow">SPI3 · 타마테바코(GAB) · TG-WEB</p>
+                    <p class="mini-spi-h">일본 취업 SPI3,<br>실전 화면 그대로 돌파하세요.</p>
+                    <p class="mini-spi-sub">1문제 40초 타임어택 감각과 IRT 적응형 난이도, 단원별 즉시 해설을 웹에서 바로 훈련합니다.</p>
+                    <div class="mini-spi-stats num">
+                      <span>2,012문항 DB</span>
+                      <span>29단원 연습</span>
+                      <span>3개국어 해설</span>
+                    </div>
+                    <div class="mini-spi-btns">
+                      <a href="https://www.j-testperp.com" target="_blank" rel="noopener noreferrer" class="mini-btn-orange">실제 사이트 열기 ↗</a>
+                      <a href="#live-products" class="mini-btn-gray">상세 보기</a>
+                    </div>
+                  </div>
+
+                  <!-- Clickable Sample Problem right inside the hero mockup -->
+                  <div class="mini-quiz" aria-label="SPI PASS 실제 출제 문제 미니 체험">
+                    <div class="mini-quiz-top">
+                      <span>비언어 · 손익산</span>
+                      <span>클릭해서 체험</span>
+                    </div>
+                    <p class="mini-quiz-q" lang="ja">
+                      原価 2,000円の商品に、原価の30%の利益を見込んで定価をつけた。その後、定価の10%引きで販売したときの利益はいくらか。
+                    </p>
+                    <div class="mini-quiz-opts" role="group" aria-label="보기 선택">
+                      <button type="button" class="mini-opt" data-quiz-opt="A">A. 260円</button>
+                      <button type="button" class="mini-opt" data-quiz-opt="B" data-correct="true">B. 340円</button>
+                      <button type="button" class="mini-opt" data-quiz-opt="C">C. 400円</button>
+                      <button type="button" class="mini-opt" data-quiz-opt="D">D. 540円</button>
+                    </div>
+                    <p class="mini-quiz-feedback" id="hero-quiz-feedback" aria-live="polite">
+                      보기를 클릭하면 정답과 풀이가 즉시 표시됩니다.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="mini-spi-foot" aria-hidden="true">
+                  <div class="mini-spi-mode">
+                    <strong>SPI3 테스트 센터 (IRT 적응형)</strong>
+                    <span>정답 여부에 따라 다음 문항 난이도가 실시간 변동</span>
+                  </div>
+                  <div class="mini-spi-mode mini-spi-mode--mint">
+                    <strong>Web 테스팅 · GAB / CAB</strong>
+                    <span>도표 해석·빈칸 추론·명령표·암호·법칙 완벽 대비</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Left Overlapping Mobile Mockup: 공시CBT -->
+            <a href="https://www.gongsicbt.kr" target="_blank" rel="noopener noreferrer" class="floating-phone floating-phone--left" aria-label="공시CBT 실제 사이트 열기">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-screen phone-gongsi">
+                <div class="pg-top">
+                  <span>공시CBT</span>
+                  <span class="pg-pill">실전 CBT</span>
+                </div>
+                <p class="pg-eyebrow">2022~2025 · 39과목 · 3,120문항</p>
+                <p class="pg-title">지방직 9급 기출문제 아카이브 &amp; 실전 CBT</p>
+                <div class="pg-btns">
+                  <span class="pg-btn-dark">실전 응시 →</span>
+                  <span class="pg-btn-light">PDF 아카이브</span>
+                </div>
+                <div class="pg-select"><span>연도: 전체</span><span>▾</span></div>
+                <div class="pg-select"><span>직군: 27직렬</span><span>▾</span></div>
+                <div class="pg-select"><span>과목: 39과목</span><span>▾</span></div>
+              </div>
+            </a>
+
+            <!-- Right Overlapping Mobile Mockup: Café Wilo -->
+            <a href="cafe/index.html" target="_blank" rel="noopener noreferrer" class="floating-phone floating-phone--right" aria-label="Café Wilo 데모 열기">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-screen phone-cafe">
+                <div>
+                  <div class="pc-top">
+                    <span>Café Wilo</span>
+                    <span>≡</span>
+                  </div>
+                  <p class="pc-sub">Where time slows down</p>
+                  <p class="pc-title">Where Warmth<br>Lingers, Wilo</p>
+                  <div class="pc-btns">
+                    <span>VIEW MENU</span>
+                    <span>FIND US</span>
+                  </div>
+                </div>
+                <div class="pc-cup" aria-hidden="true">
+                  <div class="pc-foam"></div>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <p class="stage-hint">※ 위 SPI PASS 화면의 보기를 직접 클릭해 보거나, 각 기기 화면을 눌러 실제 사이트로 이동할 수 있습니다.</p>
+
+        <!-- Bottom Feature Strip (Matching Dark Promo Banner #2) -->
+        <div class="hero-strip">
+          <div class="hero-strip-items">
+            <span class="hero-strip-item">카페·병원·브랜드 웹</span>
+            <span class="hero-strip-item">예약·결제·관리자</span>
+            <span class="hero-strip-item">CBT·다국어 웹앱</span>
+            <span class="hero-strip-item">업무 자동화·DB</span>
+          </div>
+          <a href="#contact" class="hero-strip-cta">
+            이메일 상담 환영
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. Proof Metrics Band (Grounded Factual Numbers)
+         ===================================================================== -->
+    <section class="metrics-band" aria-label="핵심 지표">
+      <div class="container">
+        <div class="metrics-grid">
+          <div class="metric-item" data-reveal>
+            <p class="metric-value num">2 LIVE</p>
+            <p class="metric-label">자체 운영 중인 실제 웹앱</p>
+            <p class="metric-sub">SPI PASS · 공시CBT 직접 운영</p>
+          </div>
+          <div class="metric-item" data-reveal>
+            <p class="metric-value num">5,132+</p>
+            <p class="metric-label">구축·운영 실전 문항 DB</p>
+            <p class="metric-sub">대용량 데이터·검색·자동 채점</p>
+          </div>
+          <div class="metric-item" data-reveal>
+            <p class="metric-value num">4종</p>
+            <p class="metric-label">업종별 즉시 체험 데모</p>
+            <p class="metric-sub">카페 · 병원 · 스튜디오 · 쇼핑몰</p>
+          </div>
+          <div class="metric-item" data-reveal>
+            <p class="metric-value num">1 : 1</p>
+            <p class="metric-label">기획부터 배포까지 직접 소통</p>
+            <p class="metric-sub">하청 없는 맞춤 설계 및 유지보수</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. Services Section
+         ===================================================================== -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <span class="eyebrow">Services</span>
+          <h2 class="section-title">비즈니스에 꼭 맞는 <span class="text-accent">실전 웹</span>을 만듭니다</h2>
+          <p class="section-desc">
+            보기만 좋은 시안이 아니라, 실제로 빠르게 작동하고 관리하기 쉬운 웹사이트와 웹앱을 설계합니다.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Service 1 -->
+          <article class="service-card" data-reveal>
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+            </div>
+            <h3 class="service-title">PC·모바일 반응형 홈페이지</h3>
+            <p class="service-desc">
+              카페, 병원·클리닉, 소상공인 매장, 기업·브랜드, 디자이너 포트폴리오까지. 스마트폰과 데스크톱 어디서 열어도 깔끔하게 읽히는 맞춤형 홈페이지를 제작합니다.
+            </p>
+            <ul class="service-list">
+              <li class="chip">반응형 레이아웃</li>
+              <li class="chip">기본 SEO 최적화</li>
+              <li class="chip">지도·문의 연동</li>
+              <li class="chip">3D 인터랙션</li>
+            </ul>
+          </article>
+
+          <!-- Service 2 -->
+          <article class="service-card" data-reveal>
+            <div class="service-icon service-icon--mint" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <h3 class="service-title">CBT · 예약 · 맞춤형 웹앱</h3>
+            <p class="service-desc">
+              실전 시험 시뮬레이터(타이머·OMR·자동 채점), IRT 적응형 알고리즘, 다국어(한·일·영) 플랫폼, 예약·상담 시스템 등 실제 기능이 동작하는 웹 서비스를 개발합니다.
+            </p>
+            <ul class="service-list">
+              <li class="chip">CBT·모의고사</li>
+              <li class="chip">다국어 지원</li>
+              <li class="chip">예약·상담 폼</li>
+              <li class="chip">실시간 채점·해설</li>
+            </ul>
+          </article>
+
+          <!-- Service 3 -->
+          <article class="service-card" data-reveal>
+            <div class="service-icon service-icon--indigo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg>
+            </div>
+            <h3 class="service-title">로그인 · 결제 · 관리자(CMS)</h3>
+            <p class="service-desc">
+              회원가입·인증, 기간권/단건 결제 연동은 물론, 개발 지식이 없어도 공지·영업시간·메뉴·상품·문의를 직접 수정할 수 있는 관리자 대시보드를 함께 구축합니다.
+            </p>
+            <ul class="service-list">
+              <li class="chip">회원 인증</li>
+              <li class="chip">결제 연동</li>
+              <li class="chip">관리자 대시보드</li>
+              <li class="chip">권한 관리</li>
+            </ul>
+          </article>
+
+          <!-- Service 4 -->
+          <article class="service-card" data-reveal>
+            <div class="service-icon service-icon--orange" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+            </div>
+            <h3 class="service-title">업무 자동화 · DB · 배포</h3>
+            <p class="service-desc">
+              반복되는 문서·데이터 정리 자동화, PDF/기출 아카이브 구축, 다중 필터 검색 DB 설계부터 도메인 연결·SSL 보안·클라우드 배포까지 한 번에 마무리합니다.
+            </p>
+            <ul class="service-list">
+              <li class="chip">업무 자동화</li>
+              <li class="chip">PDF·데이터 DB</li>
+              <li class="chip">도메인·SSL</li>
+              <li class="chip">Vercel 배포</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="recommend-box" data-reveal>
+          <div>
+            <p class="recommend-title">이런 분들께 특히 잘 맞습니다</p>
+            <ul class="recommend-items">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                매장·병원·사업장 홍보용 홈페이지가 필요하신 분
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                기획서 없이 아이디어만 있어 상담부터 받고 싶은 분
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                로그인·결제·관리자가 있는 실전 웹앱을 출시할 분
+              </li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn btn--dark btn--sm">간편 견적 문의 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. Live Operating Products Spotlight (Real Services)
+         ===================================================================== -->
+    <section class="section section--mist" id="live-products">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Live Services</span>
+          <h2 class="section-title">직접 개발해 <span class="text-accent">실제 운영 중</span>인 서비스</h2>
+          <p class="section-desc">
+            단순 연습용 페이지가 아닙니다. 와일로소프트가 기획·디자인·DB 구축·결제·배포까지 직접 완성해 현재 운영하고 있는 실제 웹 플랫폼입니다.
+          </p>
+        </div>
+
+        <div class="live-stack">
+          <!-- Live Project 1: SPI PASS -->
+          <article class="live-card" data-reveal>
+            <div class="live-visual">
+              <div class="live-frame">
+                <div class="live-frame-bar">
+                  <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="live-frame-url">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.6" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    www.j-testperp.com
+                  </span>
+                  <span style="font-size:0.65rem; font-weight:700; color:#0d9488;">KR / JP / EN</span>
+                </div>
+                <div class="live-frame-body">
+                  <div class="mini-spi-nav" style="margin-bottom:10px; padding-bottom:8px;">
+                    <span class="mini-spi-logo">SPI PASS <small>SPI3 · GAB · TG-WEB</small></span>
+                    <span class="mini-spi-cta-pill">로그인 · 요금 안내</span>
+                  </div>
+                  <p class="mini-spi-eyebrow">일본 취업·이직 온라인 적성검사 시뮬레이터</p>
+                  <p class="mini-spi-h" style="font-size:1.05rem;">일본 취업 SPI3, 실전 화면 그대로 돌파하세요.</p>
+                  <p class="mini-spi-sub" style="margin-bottom:10px;">종이 문제집으로는 기를 수 없는 1문제 40초 타임어택 감각, 2,012문항 실전 DB와 전 문항 3개국어 즉시 해설을 제공합니다.</p>
+                  <div class="mini-spi-foot" style="margin-top:8px;">
+                    <div class="mini-spi-mode">
+                      <strong>IRT 적응형 난이도 조절</strong>
+                      <span>응시자 정답률에 맞춘 실시간 스코어링</span>
+                    </div>
+                    <div class="mini-spi-mode mini-spi-mode--mint">
+                      <strong>30일 패스 단건 결제</strong>
+                      <span>자동 갱신 없는 합리적 이용권 연동</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="live-content">
+              <div class="live-meta">
+                <span class="chip chip--live">LIVE 운영중</span>
+                <span class="chip chip--blue">다국어 CBT · 결제 연동</span>
+                <span class="live-domain">j-testperp.com</span>
+              </div>
+              <h3 class="live-title">SPI PASS — 일본 취업 인적성 CBT 웹앱</h3>
+              <p class="live-desc">
+                일본 기업 채용 전형에서 필수인 SPI3, 타마테바코(GAB/CAB), TG-WEB 시험을 실제 온라인 시험 화면과 동일한 환경에서 연습할 수 있는 풀스택 교육 플랫폼입니다.
+              </p>
+
+              <div class="live-kpis num">
+                <div class="live-kpi">
+                  <strong>2,012문항</strong>
+                  <span>실전 문제 DB</span>
+                </div>
+                <div class="live-kpi">
+                  <strong>29단원</strong>
+                  <span>무료 연습 지원</span>
+                </div>
+                <div class="live-kpi">
+                  <strong>3개국어</strong>
+                  <span>전 문항 해설</span>
+                </div>
+              </div>
+
+              <ul class="live-features">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  IRT 적응형 난이도 엔진
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  문항당 40초 실전 타이머
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  로그인·회원가입 &amp; 결제
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  비회원 무료 모의고사
+                </li>
+              </ul>
+
+              <div class="live-actions">
+                <a href="https://www.j-testperp.com" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+                  실제 사이트 방문하기
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <button type="button" class="btn btn--outline" data-detail="spipass">제작 포인트 보기</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Live Project 2: 공시CBT -->
+          <article class="live-card live-card--reverse" data-reveal>
+            <div class="live-visual live-visual--blue">
+              <div class="live-frame">
+                <div class="live-frame-bar">
+                  <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="live-frame-url">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.6" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    www.gongsicbt.kr
+                  </span>
+                  <span style="font-size:0.65rem; font-weight:700; color:#1d4ed8;">PDF · OMR</span>
+                </div>
+                <div class="live-frame-body">
+                  <div class="gc-header">
+                    <span>공시CBT</span>
+                    <div class="gc-header-links">
+                      <span>기출 아카이브</span>
+                      <span>학습 가이드</span>
+                      <span class="gc-cta-badge">실전 CBT</span>
+                    </div>
+                  </div>
+                  <div class="gc-hero-box">
+                    <p class="gc-kicker">지방직 9급 공개·경력 필기시험 · 2022~2025년</p>
+                    <p class="gc-title">지방직 9급 기출문제 아카이브 &amp; 실전 CBT</p>
+                    <p class="gc-sub">공식 기출문제지 PDF·최종정답표 무료 다운로드, 문항별 힌트·오답 해설, 타이머·OMR 실전 모의시험을 한곳에서 제공합니다.</p>
+                  </div>
+                  <div class="gc-grid">
+                    <div class="gc-filter-box">
+                      <p class="gc-box-title">기출 빠른 검색</p>
+                      <div class="gc-filter-row">
+                        <span class="gc-pill-field">연도: 전체 ▾</span>
+                        <span class="gc-pill-field">직군: 27직렬 ▾</span>
+                      </div>
+                      <div class="gc-subject-tags">
+                        <span>국어</span>
+                        <span>영어</span>
+                        <span>한국사</span>
+                        <span>행정법</span>
+                        <span>행정학</span>
+                        <span>+34과목</span>
+                      </div>
+                    </div>
+                    <div class="gc-omr-box" aria-hidden="true">
+                      <p class="gc-box-title">OMR 답안 <span>18:42</span></p>
+                      <div class="omr-row">
+                        <strong>01</strong>
+                        <span class="omr-bubbles"><i>1</i><i class="correct">2</i><i>3</i><i>4</i></span>
+                      </div>
+                      <div class="omr-row">
+                        <strong>02</strong>
+                        <span class="omr-bubbles"><i>1</i><i>2</i><i>3</i><i class="marked">4</i></span>
+                      </div>
+                      <div class="omr-row">
+                        <strong>03</strong>
+                        <span class="omr-bubbles"><i class="correct">1</i><i>2</i><i>3</i><i>4</i></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="live-content">
+              <div class="live-meta">
+                <span class="chip chip--live">LIVE 운영중</span>
+                <span class="chip chip--blue">대용량 DB · OMR CBT</span>
+                <span class="live-domain">gongsicbt.kr</span>
+              </div>
+              <h3 class="live-title">공시CBT — 공무원 기출 아카이브 &amp; 실전 CBT</h3>
+              <p class="live-desc">
+                지방직 9급 공무원 수험생을 위한 공식 기출문제 PDF 아카이브 및 온라인 모의시험 플랫폼입니다. 연도·직군·직렬·과목별 정밀 검색과 좌우 분할 OMR 채점 기능을 제공합니다.
+              </p>
+
+              <div class="live-kpis num">
+                <div class="live-kpi">
+                  <strong>3,120문항</strong>
+                  <span>검증 기출 DB</span>
+                </div>
+                <div class="live-kpi">
+                  <strong>39과목</strong>
+                  <span>27개 직렬 대응</span>
+                </div>
+                <div class="live-kpi">
+                  <strong>4개년</strong>
+                  <span>2022~2025 기출</span>
+                </div>
+              </div>
+
+              <ul class="live-features">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  연도·직렬·과목 다중 필터
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  기출 PDF·정답표 다운로드
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  타이머·OMR 마킹 &amp; 자동채점
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  문항별 힌트·오답 복습 필터
+                </li>
+              </ul>
+
+              <div class="live-actions">
+                <a href="https://www.gongsicbt.kr" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+                  실제 사이트 방문하기
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <button type="button" class="btn btn--outline" data-detail="gongsicbt">제작 포인트 보기</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. Filterable Portfolio & Live Demo Gallery (All 6 Projects)
+         ===================================================================== -->
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <span class="eyebrow">Portfolio &amp; Demos</span>
+          <h2 class="section-title">업종별 포트폴리오 · <span class="text-accent">체험 데모</span></h2>
+          <p class="section-desc">
+            실제 운영 중인 웹앱부터 카페·병원·스튜디오·쇼핑몰 템플릿까지, 직접 눌러 PC·모바일 화면을 확인해 보세요.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="포트폴리오 카테고리 필터">
+          <button type="button" class="filter-tab" role="tab" aria-selected="true" data-filter="all">전체 (6)</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="live">운영 서비스 (2)</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="local">매장 · 병원 (2)</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="brand">브랜드 · 쇼핑몰 (2)</button>
+        </div>
+
+        <div class="portfolio-grid" id="portfolio-grid">
+          <!-- Card 1: SPI PASS (LIVE) -->
+          <article class="p-card" data-category="live" data-reveal>
+            <div class="p-thumb">
+              <span class="p-thumb-badge p-thumb-badge--live">LIVE 운영중</span>
+              <div class="thumb-ui thumb-ui--spi">
+                <div class="thumb-ui-sheet">
+                  <div class="thumb-ui-head">
+                    <span>SPI PASS</span>
+                    <span class="thumb-ui-pill">무료 모의고사</span>
+                  </div>
+                  <p class="thumb-ui-h">일본 취업 SPI3,<br>실전 화면 그대로 돌파하세요.</p>
+                  <div class="thumb-ui-bars num">
+                    <span>2,012문항</span>
+                    <span>29단원</span>
+                    <span>3개국어</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="p-body">
+              <span class="p-cat">운영 서비스 · 다국어 CBT 웹앱</span>
+              <h3 class="p-title">SPI PASS (j-testperp.com)</h3>
+              <p class="p-desc">일본 취업 적성검사(SPI3·GAB·TG-WEB) 실전 시뮬레이터. IRT 난이도 조절, 타이머, 로그인·결제까지 완비.</p>
+              <div class="p-tags">
+                <span class="chip">IRT 알고리즘</span>
+                <span class="chip">결제 연동</span>
+                <span class="chip">3개국어</span>
+              </div>
+              <div class="p-actions">
+                <button type="button" class="btn btn--outline btn--sm" data-detail="spipass">상세 정보</button>
+                <a href="https://www.j-testperp.com" target="_blank" rel="noopener noreferrer" class="btn btn--dark btn--sm">사이트 열기 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: 공시CBT (LIVE) -->
+          <article class="p-card" data-category="live" data-reveal>
+            <div class="p-thumb">
+              <span class="p-thumb-badge p-thumb-badge--live">LIVE 운영중</span>
+              <div class="thumb-ui thumb-ui--gongsi">
+                <div class="thumb-ui-sheet">
+                  <div class="thumb-ui-head">
+                    <span>공시CBT</span>
+                    <span class="thumb-ui-pill thumb-ui-pill--navy">실전 CBT</span>
+                  </div>
+                  <p class="thumb-ui-h">지방직 9급 기출문제<br>아카이브 &amp; 실전 CBT</p>
+                  <div class="thumb-ui-bars num">
+                    <span>3,120문항</span>
+                    <span>39과목</span>
+                    <span>PDF·OMR</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="p-body">
+              <span class="p-cat">운영 서비스 · 아카이브 &amp; CBT</span>
+              <h3 class="p-title">공시CBT (gongsicbt.kr)</h3>
+              <p class="p-desc">지방직 9급 공무원 2022~2025년 기출 PDF 아카이브와 타이머·OMR 마킹·오답 해설 실전 CBT 플랫폼.</p>
+              <div class="p-tags">
+                <span class="chip">OMR 채점</span>
+                <span class="chip">PDF 아카이브</span>
+                <span class="chip">다중 검색</span>
+              </div>
+              <div class="p-actions">
+                <button type="button" class="btn btn--outline btn--sm" data-detail="gongsicbt">상세 정보</button>
+                <a href="https://www.gongsicbt.kr" target="_blank" rel="noopener noreferrer" class="btn btn--dark btn--sm">사이트 열기 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Café Wilo (DEMO) -->
+          <article class="p-card" data-category="local" data-reveal>
+            <div class="p-thumb">
+              <span class="p-thumb-badge p-thumb-badge--demo">체험 데모 · 영문</span>
+              <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&q=80&w=900" alt="Café Wilo 스페셜티 카페 홈페이지 미리보기" loading="lazy" decoding="async">
+              <div class="thumb-overlay thumb-overlay--cafe">
+                <small>Specialty Coffee Shop</small>
+                <strong>Café Wilo.</strong>
+              </div>
+            </div>
+            <div class="p-body">
+              <span class="p-cat">매장 · F&amp;B 홈페이지</span>
+              <h3 class="p-title">Café Wilo (스페셜티 카페)</h3>
+              <p class="p-desc">마우스에 반응해 코코아 파우더가 흩어지는 3D 호주식 카푸치노 컵, 벤토 그리드 메뉴판, 지도 연동 영문 카페 웹.</p>
+              <div class="p-tags">
+                <span class="chip">3D 캔버스</span>
+                <span class="chip">메뉴 필터</span>
+                <span class="chip">지도 연동</span>
+              </div>
+              <div class="p-actions">
+                <button type="button" class="btn btn--soft btn--sm" data-preview="cafe/index.html" data-preview-title="Café Wilo — 스페셜티 카페 데모">미리보기</button>
+                <a href="cafe/index.html" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">새 탭 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: 위로치과 (DEMO + ADMIN) -->
+          <article class="p-card" data-category="local" data-reveal>
+            <div class="p-thumb">
+              <span class="p-thumb-badge p-thumb-badge--demo">체험 데모 · CMS 내장</span>
+              <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=900" alt="위로치과의원 병원 홈페이지 미리보기" loading="lazy" decoding="async">
+              <div class="thumb-overlay thumb-overlay--dental">
+                <small>Medical &amp; Clinic</small>
+                <strong>위로치과의원 · Wilo Dental</strong>
+              </div>
+            </div>
+            <div class="p-body">
+              <span class="p-cat">병원 · 클리닉 홈페이지</span>
+              <h3 class="p-title">위로치과의원 (관리자 CMS 포함)</h3>
+              <p class="p-desc">신뢰감을 주는 메디컬 컬러, 의료진·장비 소개, 진료 FAQ, 비밀번호 잠금 관리자 대시보드로 문구를 직접 수정 가능.</p>
+              <div class="p-tags">
+                <span class="chip">관리자 CMS</span>
+                <span class="chip">FAQ 아코디언</span>
+                <span class="chip">상담 폼</span>
+              </div>
+              <div class="p-actions">
+                <button type="button" class="btn btn--soft btn--sm" data-preview="dental/index.html" data-preview-title="위로치과의원 — 병원 홈페이지 데모" data-preview-admin="dental/admin.html">미리보기</button>
+                <a href="dental/index.html" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">새 탭 ↗</a>
+              </div>
+              <a href="dental/admin.html" target="_blank" rel="noopener noreferrer" class="p-admin-note">
+                관리자 페이지 바로 체험 (PW: 1234) ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 5: Wilo Studio (DEMO) -->
+          <article class="p-card" data-category="brand" data-reveal>
+            <div class="p-thumb">
+              <span class="p-thumb-badge p-thumb-badge--demo">체험 데모 · 3D 모션</span>
+              <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=900" alt="Wilo Studio 3D 포트폴리오 미리보기" loading="lazy" decoding="async">
+              <div class="thumb-overlay thumb-overlay--studio">
+                <small>3D Creative Studio</small>
+                <strong>Wilo Studio.</strong>
+              </div>
+            </div>
+            <div class="p-body">
+              <span class="p-cat">브랜드 · 에이전시 포트폴리오</span>
+              <h3 class="p-title">Wilo Studio (3D 포트폴리오)</h3>
+              <p class="p-desc">다크 네온 무드에 마우스 추적 3D 틸트 카드와 입체 레이어 패럴랙스 효과를 적용한 크리에이티브 스튜디오 웹.</p>
+              <div class="p-tags">
+                <span class="chip">3D 틸트</span>
+                <span class="chip">패럴랙스</span>
+                <span class="chip">다크 테마</span>
+              </div>
+              <div class="p-actions">
+                <button type="button" class="btn btn--soft btn--sm" data-preview="portfolio/index.html" data-preview-title="Wilo Studio — 3D 포트폴리오 데모">미리보기</button>
+                <a href="portfolio/index.html" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">새 탭 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 6: Wilo Atelier (DEMO) -->
+          <article class="p-card" data-category="brand" data-reveal>
+            <div class="p-thumb">
+              <span class="p-thumb-badge p-thumb-badge--demo">체험 데모 · 커머스</span>
+              <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=900" alt="Wilo Atelier 의류 쇼핑몰 미리보기" loading="lazy" decoding="async">
+              <div class="thumb-overlay thumb-overlay--shop">
+                <small>Apparel Store</small>
+                <strong>Wilo Atelier.</strong>
+              </div>
+            </div>
+            <div class="p-body">
+              <span class="p-cat">쇼핑몰 · 이커머스 UI</span>
+              <h3 class="p-title">Wilo Atelier (의류 쇼핑몰)</h3>
+              <p class="p-desc">밝고 미니멀한 톤의 패션 브랜드 숍. 성별·카테고리 필터, 옵션 선택 상세페이지, 실시간 장바구니 합계 계산 구현.</p>
+              <div class="p-tags">
+                <span class="chip">성별 필터</span>
+                <span class="chip">상세페이지</span>
+                <span class="chip">장바구니</span>
+              </div>
+              <div class="p-actions">
+                <button type="button" class="btn btn--soft btn--sm" data-preview="shop/index.html" data-preview-title="Wilo Atelier — 의류 쇼핑몰 데모">미리보기</button>
+                <a href="shop/index.html" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">새 탭 ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. Process & Why Wilosoft Section
+         ===================================================================== -->
+    <section class="section section--mist" id="process">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <span class="eyebrow">Process</span>
+          <h2 class="section-title">복잡한 제작 과정, <span class="text-accent">4단계로 투명하게</span></h2>
+          <p class="section-desc">
+            전문 용어 없이 이해하기 쉽게 소통하며, 단계별 확인을 거쳐 원하시는 결과물을 완성합니다.
+          </p>
+        </div>
+
+        <ol class="process-grid">
+          <li class="step-card" data-reveal>
+            <span class="step-num num">01</span>
+            <h3 class="step-title">상담 &amp; 기획 정리</h3>
+            <p class="step-desc">업종, 목적, 참고 사이트, 필요 기능을 함께 정리하고 투명한 견적과 일정을 안내드립니다.</p>
+          </li>
+          <li class="step-card" data-reveal>
+            <span class="step-num num">02</span>
+            <h3 class="step-title">디자인 시안 구성</h3>
+            <p class="step-desc">브랜드 톤앤매너에 맞춘 PC·모바일 반응형 화면 구성을 잡고 피드백을 반영합니다.</p>
+          </li>
+          <li class="step-card" data-reveal>
+            <span class="step-num num">03</span>
+            <h3 class="step-title">개발 &amp; 기능 검수</h3>
+            <p class="step-desc">UI 구현과 로그인·결제·DB·관리자 기능을 개발하고, 모바일·데스크톱 실환경에서 검수합니다.</p>
+          </li>
+          <li class="step-card" data-reveal>
+            <span class="step-num num">04</span>
+            <h3 class="step-title">배포 &amp; 운영 지원</h3>
+            <p class="step-desc">도메인·HTTPS 보안 인증 연결과 배포를 마무리하고, 관리 가이드 및 안정화를 지원합니다.</p>
+          </li>
+        </ol>
+
+        <div class="why-grid">
+          <div class="why-card" data-reveal>
+            <div class="why-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <h3>직접 운영해 본 실전 역량</h3>
+              <p>납품만 하고 끝나는 코드가 아니라, 실제 결제·검색·대용량 DB를 운영하며 검증한 구조로 만듭니다.</p>
+            </div>
+          </div>
+
+          <div class="why-card" data-reveal>
+            <div class="why-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+            </div>
+            <div>
+              <h3>모바일 우선 반응형 설계</h3>
+              <p>고객 대부분이 접속하는 스마트폰 화면에서 읽기 편하고 문의 전환까지 자연스럽게 이어지도록 설계합니다.</p>
+            </div>
+          </div>
+
+          <div class="why-card" data-reveal>
+            <div class="why-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <h3>거품 없는 합리적 구성</h3>
+              <p>불필요한 고가 서버나 기능을 억지로 권하지 않고, 현재 사업 단계에 꼭 맞는 최적의 방식을 제안합니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. FAQ Section (Native <details> Accordion)
+         ===================================================================== -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <span class="eyebrow">FAQ</span>
+          <h2 class="section-title">자주 묻는 질문</h2>
+          <p class="section-desc">문의 전 많이 궁금해하시는 내용을 미리 정리했습니다.</p>
+        </div>
+
+        <div class="faq-list" data-reveal>
+          <details class="faq-item" name="wilo-faq" open>
+            <summary class="faq-summary">
+              <span><span class="faq-q-badge">Q.</span>기획서나 디자인이 아직 없는데 문의해도 되나요?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-body">
+              네, 전혀 괜찮습니다. 업종과 만들고 싶은 사이트의 목적, 마음에 드는 참고 사이트 1~2곳(또는 위 데모 중 원하는 분위기)만 알려주시면 페이지 구성과 필요 기능을 함께 정리해 제안드립니다.
+            </div>
+          </details>
+
+          <details class="faq-item" name="wilo-faq">
+            <summary class="faq-summary">
+              <span><span class="faq-q-badge">Q.</span>제작 기간은 보통 얼마나 걸리나요?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-body">
+              단일 소개·홍보용 랜딩페이지는 자료 준비 후 보통 3~7일, 다중 페이지 브랜드/매장 홈페이지는 1~2주, 로그인·결제·DB·관리자가 포함된 맞춤형 웹앱은 범위에 따라 2~6주 정도 소요됩니다.
+            </div>
+          </details>
+
+          <details class="faq-item" name="wilo-faq">
+            <summary class="faq-summary">
+              <span><span class="faq-q-badge">Q.</span>제작 후 문구나 이미지를 직접 수정할 수 있나요?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-body">
+              원하시는 경우 <strong>위로치과 데모의 관리자 페이지</strong>처럼 비개발자도 쉽게 공지·문구·영업시간·게시물을 수정할 수 있는 관리자(CMS)와 DB를 함께 연동해 드립니다. 간단한 정적 페이지는 유지보수 요청으로도 빠르게 반영 가능합니다.
+            </div>
+          </details>
+
+          <details class="faq-item" name="wilo-faq">
+            <summary class="faq-summary">
+              <span><span class="faq-q-badge">Q.</span>도메인 및 호스팅(서버) 비용은 어떻게 되나요?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-body">
+              일반 홍보용 홈페이지나 소규모 웹앱은 Vercel·Cloudflare 등 무료/저비용 클라우드 호스팅을 활용해 월 고정비 부담을 최소화할 수 있으며, 원하시는 고유 도메인(.com / .kr 등) 연결도 도와드립니다.
+            </div>
+          </details>
+
+          <details class="faq-item" name="wilo-faq">
+            <summary class="faq-summary">
+              <span><span class="faq-q-badge">Q.</span>결제, 예약, 다국어, 업무 자동화 개발도 가능한가요?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-body">
+              네, 가능합니다. 직접 운영 중인 SPI PASS와 공시CBT에서 검증한 다국어 처리, 회원 인증, 결제 연동, 대용량 검색 DB, PDF·문서 자동화 경험을 바탕으로 필요한 기능만 맞춤 구축해 드립니다.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         9. Contact / Inquiry Section (Dark Navy Anchor)
+         ===================================================================== -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <!-- Left: Direct Contact Info -->
+          <div data-reveal>
+            <span class="eyebrow">Contact</span>
+            <h2 class="contact-title">
+              아이디어 단계여도<br>
+              <span class="hero-title-gradient">편하게 문의해 주세요</span>
+            </h2>
+            <p class="contact-desc">
+              현재 구상 중인 홈페이지나 웹앱, 자동화하고 싶은 업무를 간단히 보내주시면 확인 후 영업일 기준 24시간 이내에 회신드리겠습니다.
+            </p>
+
+            <div class="email-card">
+              <div>
+                <span class="email-label">문의 이메일 · WILOSOFT</span>
+                <a href="mailto:kimsh3784@gmail.com" class="email-addr">kimsh3784@gmail.com</a>
+              </div>
+              <button type="button" class="btn btn--ghost-dark btn--sm" id="copy-email-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>이메일 복사</span>
+              </button>
+            </div>
+
+            <div class="contact-checklist">
+              <h3>함께 적어주시면 더 정확히 안내해 드려요</h3>
+              <ul>
+                <li>업종 또는 서비스 한 줄 소개</li>
+                <li>원하시는 유형 (소개 홈페이지 / 웹앱 / 쇼핑몰 / 자동화)</li>
+                <li>참고하고 싶은 사이트 또는 마음에 든 데모 이름</li>
+                <li>희망 완료 일정 및 대략적인 예산 (미정 가능)</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right: Honest Static-Safe Inquiry Builder -->
+          <div class="inquiry-card" data-reveal>
+            <div class="inquiry-card-head">
+              <h3>빠른 문의 작성</h3>
+              <p>내용을 입력하면 메일 앱으로 바로 보내거나, 웹메일용 양식으로 복사할 수 있습니다.</p>
+            </div>
+
+            <form id="inquiry-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="inq-name" class="form-label">성함 / 업체명 <span class="req">*</span></label>
+                  <input type="text" id="inq-name" name="name" class="form-control" placeholder="예: 홍길동 / OO카페" autocomplete="name" required>
+                </div>
+                <div class="form-group">
+                  <label for="inq-contact" class="form-label">회신 받으실 연락처 <span class="req">*</span></label>
+                  <input type="text" id="inq-contact" name="contact" class="form-control" placeholder="이메일 또는 휴대폰 번호" autocomplete="email" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <span class="form-label">프로젝트 유형</span>
+                <div class="type-pills" role="radiogroup" aria-label="프로젝트 유형 선택">
+                  <label class="type-pill">
+                    <input type="radio" name="type" value="반응형 홈페이지" checked>
+                    <span>반응형 홈페이지</span>
+                  </label>
+                  <label class="type-pill">
+                    <input type="radio" name="type" value="웹앱 · CBT 플랫폼">
+                    <span>웹앱 · CBT</span>
+                  </label>
+                  <label class="type-pill">
+                    <input type="radio" name="type" value="결제 · 관리자 CMS">
+                    <span>결제 · 관리자</span>
+                  </label>
+                  <label class="type-pill">
+                    <input type="radio" name="type" value="업무 자동화 · DB">
+                    <span>업무 자동화</span>
+                  </label>
+                  <label class="type-pill">
+                    <input type="radio" name="type" value="상담 후 결정">
+                    <span>상담 후 결정</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="inq-budget" class="form-label">희망 일정 / 예산 (선택)</label>
+                <input type="text" id="inq-budget" name="budget" class="form-control" placeholder="예: 3주 이내 희망 / 예산 상담 후 결정">
+              </div>
+
+              <div class="form-group" style="margin-bottom: 0.4rem;">
+                <label for="inq-message" class="form-label">문의 내용 <span class="req">*</span></label>
+                <textarea id="inq-message" name="message" class="form-control" placeholder="만들고 싶은 사이트 분위기, 필요한 기능, 참고 URL 등을 편하게 적어주세요." required></textarea>
+              </div>
+
+              <p class="form-error" id="form-error" role="alert"></p>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn--primary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+                  메일 앱으로 보내기
+                </button>
+                <button type="button" class="btn btn--outline" id="copy-inquiry-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  문의 내용 복사
+                </button>
+              </div>
+
+              <p class="form-helper">
+                네이버 메일·지메일(웹)을 사용 중이시면 <strong>[문의 내용 복사]</strong>를 눌러
+                <strong>kimsh3784@gmail.com</strong>으로 바로 붙여넣어 보내실 수 있습니다.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       10. Global Footer
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand" aria-label="와일로소프트 상단으로 이동">
+            <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true">
+              <defs>
+                <linearGradient id="ftr-logo-g" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3B82F6"/>
+                  <stop offset="100%" stop-color="#1D4ED8"/>
+                </linearGradient>
+              </defs>
+              <rect width="64" height="64" rx="16" fill="url(#ftr-logo-g)"/>
+              <path d="M13 21.5L21 43.5L29.5 25.5L38 43.5L46 21.5" fill="none" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="51.2" cy="42.5" r="4.3" fill="#2DD4BF"/>
+            </svg>
+            <span class="brand-text">
+              <span class="brand-ko">와일로소프트<span class="dot">.</span></span>
+              <span class="brand-sep" aria-hidden="true"></span>
+              <span class="brand-en">WILOSOFT</span>
+            </span>
+          </a>
+          <p class="footer-about">
+            홈페이지 · 웹앱 기획부터 디자인·개발·배포까지.<br>
+            직접 만든 결과물로 신뢰를 드리는 맞춤 제작 스튜디오입니다.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>운영 서비스</h4>
+          <ul class="footer-links">
+            <li><a href="https://www.j-testperp.com" target="_blank" rel="noopener noreferrer">SPI PASS ↗</a></li>
+            <li><a href="https://www.gongsicbt.kr" target="_blank" rel="noopener noreferrer">공시CBT ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>체험 데모</h4>
+          <ul class="footer-links">
+            <li><a href="cafe/index.html" target="_blank" rel="noopener noreferrer">Café Wilo (카페)</a></li>
+            <li><a href="dental/index.html" target="_blank" rel="noopener noreferrer">위로치과 (병원·CMS)</a></li>
+            <li><a href="portfolio/index.html" target="_blank" rel="noopener noreferrer">Wilo Studio (3D)</a></li>
+            <li><a href="shop/index.html" target="_blank" rel="noopener noreferrer">Wilo Atelier (쇼핑몰)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>문의 &amp; 바로가기</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:kimsh3784@gmail.com">kimsh3784@gmail.com</a></li>
+            <li><a href="#services">제작 분야</a></li>
+            <li><a href="#process">진행 절차</a></li>
+            <li><a href="#faq">자주 묻는 질문</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 WILOSOFT (와일로소프트). All rights reserved.</p>
+        <p>상호명: 와일로소프트 (wilosoft) · 문의: kimsh3784@gmail.com</p>
+      </div>
+    </div>
   </footer>
 
+  <!-- =====================================================================
+       11. Native <dialog>: Interactive Demo Preview Modal (PC / Tablet / Mobile)
+       ===================================================================== -->
+  <dialog class="wilo-dialog" id="preview-dialog" closedby="any" aria-labelledby="preview-dialog-title">
+    <div class="dialog-bar">
+      <div class="dialog-title-group">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <h2 class="dialog-title" id="preview-dialog-title">데모 미리보기</h2>
+      </div>
+
+      <div class="viewport-switch" role="group" aria-label="미리보기 화면 크기 전환">
+        <button type="button" class="vp-btn" data-vp="desktop" aria-pressed="true">PC</button>
+        <button type="button" class="vp-btn" data-vp="tablet" aria-pressed="false">태블릿</button>
+        <button type="button" class="vp-btn" data-vp="mobile" aria-pressed="false">모바일</button>
+      </div>
+
+      <div class="dialog-bar-actions">
+        <a href="#" id="preview-external-link" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">새 탭 열기 ↗</a>
+        <button type="button" class="dialog-close" id="preview-close-btn" aria-label="미리보기 닫기">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="preview-admin-bar" id="preview-admin-bar">
+      <span>💡 이 데모는 <strong>관리자 페이지(CMS)</strong>를 직접 체험할 수 있습니다. (체험 비밀번호: <strong>1234</strong>)</span>
+      <button type="button" class="btn btn--ghost-dark btn--sm" id="preview-admin-toggle">관리자 페이지 보기</button>
+    </div>
+
+    <div class="preview-canvas">
+      <iframe id="preview-iframe" class="preview-iframe" title="선택한 데모 사이트 실시간 미리보기" loading="lazy"></iframe>
+    </div>
+  </dialog>
+
+  <!-- =====================================================================
+       12. Native <dialog>: Live Service Detail Modal
+       ===================================================================== -->
+  <dialog class="wilo-dialog wilo-dialog--detail" id="detail-dialog" closedby="any" aria-labelledby="detail-dialog-title">
+    <div class="dialog-bar dialog-bar--light">
+      <div class="dialog-title-group">
+        <span class="chip chip--live">LIVE 운영중</span>
+        <h2 class="dialog-title" id="detail-dialog-title">프로젝트 상세</h2>
+      </div>
+      <button type="button" class="dialog-close dialog-close--light" id="detail-close-btn" aria-label="상세 창 닫기">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="detail-body">
+      <p class="detail-lead" id="detail-lead"></p>
+      <div class="detail-kpis num" id="detail-kpis"></div>
+
+      <h3 class="detail-section-title">주요 구현 기능 &amp; 제작 포인트</h3>
+      <ul class="detail-list" id="detail-list"></ul>
+
+      <h3 class="detail-section-title">적용 영역</h3>
+      <div class="detail-tags" id="detail-tags"></div>
+
+      <div class="detail-actions">
+        <a href="#" id="detail-site-link" target="_blank" rel="noopener noreferrer" class="btn btn--primary">실제 사이트 방문하기 ↗</a>
+        <button type="button" class="btn btn--outline" id="detail-inquire-btn">비슷한 서비스 문의하기</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Accessible Live Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="main.js" defer></script>
 </body>
 </html>
