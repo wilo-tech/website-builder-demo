@@ -4,9 +4,9 @@
  * - 모바일 내비게이션 드로어 (접근성/ESC 닫기)
  * - 히어로 SPI PASS 미니 실전 문제 체험
  * - 포트폴리오 카테고리 필터 탭 (키보드 화살표 이동 포함)
- * - 네이티브 <dialog> 실시간 데모 미리보기 (PC / 태블릿 / 모바일 전환 + CMS 토글)
+ * - 네이티브 <dialog> 실시간 데모 미리보기 (PC / 태블릿 / 모바일 전환)
  * - 네이티브 <dialog> 운영 서비스 제작 포인트 상세 모달
- * - 이메일 복사 및 정적 환경용 문의 메일 빌더 (mailto + 클립보드 복사)
+ * - 이메일 복사 및 Google Apps Script 문의 접수 (시트 저장 + 메일 알림 / mailto·복사 폴백)
  * - 점진적 스크롤 리빌 애니메이션 (prefers-reduced-motion 준수)
  */
 
@@ -15,11 +15,16 @@
 
   const CONTACT_EMAIL = 'kimsh3784@gmail.com';
 
+  // Google Apps Script 웹 앱 배포 URL (gas/README.md 참고 후 /exec URL 입력)
+  // 비어 있으면(''): 기본 메일 앱(mailto:) 열기 방식으로 자동 폴백됩니다.
+  const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxlqJxUIoCixeu6fJVpbbsGIPzfFRnkj69F8VJ9NjwQLz75bLp5TD2dNWFysnUW6AJPZw/exec';
+  const GAS_URL_PATTERN = /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/;
+  const GAS_REQUEST_TIMEOUT_MS = 15000;
+
   // 안전한 로컬 데모 경로 화이트리스트
   const ALLOWED_PREVIEW_PATHS = new Set([
     'cafe/index.html',
     'dental/index.html',
-    'dental/admin.html',
     'portfolio/index.html',
     'shop/index.html',
   ]);
@@ -296,13 +301,7 @@
   const previewIframe = document.getElementById('preview-iframe');
   const previewExtLink = document.getElementById('preview-external-link');
   const previewCloseBtn = document.getElementById('preview-close-btn');
-  const previewAdminBar = document.getElementById('preview-admin-bar');
-  const previewAdminToggle = document.getElementById('preview-admin-toggle');
   const vpButtons = Array.from(document.querySelectorAll('.vp-btn[data-vp]'));
-
-  let activeBaseSrc = '';
-  let activeAdminSrc = '';
-  let showingAdmin = false;
 
   function setViewportMode(mode) {
     if (!previewIframe) return;
@@ -319,21 +318,12 @@
     btn.addEventListener('click', () => setViewportMode(btn.dataset.vp || 'desktop'));
   });
 
-  function openPreviewModal(src, title, adminSrc) {
+  function openPreviewModal(src, title) {
     if (!previewDialog || !previewIframe || !ALLOWED_PREVIEW_PATHS.has(src)) return;
 
-    activeBaseSrc = src;
-    activeAdminSrc = adminSrc && ALLOWED_PREVIEW_PATHS.has(adminSrc) ? adminSrc : '';
-    showingAdmin = false;
-
     if (previewTitle) previewTitle.textContent = title || '데모 미리보기';
-    previewIframe.src = activeBaseSrc;
-    if (previewExtLink) previewExtLink.href = activeBaseSrc;
-
-    if (previewAdminBar && previewAdminToggle) {
-      previewAdminBar.classList.toggle('is-visible', Boolean(activeAdminSrc));
-      previewAdminToggle.textContent = '관리자 페이지 보기';
-    }
+    previewIframe.src = src;
+    if (previewExtLink) previewExtLink.href = src;
 
     setViewportMode('desktop');
     previewDialog.showModal();
@@ -343,19 +333,9 @@
     btn.addEventListener('click', () => {
       openPreviewModal(
         btn.dataset.preview || '',
-        btn.dataset.previewTitle || '',
-        btn.dataset.previewAdmin || ''
+        btn.dataset.previewTitle || ''
       );
     });
-  });
-
-  previewAdminToggle?.addEventListener('click', () => {
-    if (!activeAdminSrc || !previewIframe) return;
-    showingAdmin = !showingAdmin;
-    const nextUrl = showingAdmin ? activeAdminSrc : activeBaseSrc;
-    previewIframe.src = nextUrl;
-    if (previewExtLink) previewExtLink.href = nextUrl;
-    previewAdminToggle.textContent = showingAdmin ? '병원 메인 보기' : '관리자 페이지 보기';
   });
 
   previewCloseBtn?.addEventListener('click', () => previewDialog?.close());
@@ -433,6 +413,7 @@
   detailInquireBtn?.addEventListener('click', () => {
     const data = LIVE_PROJECT_DETAILS[activeDetailKey];
     detailDialog?.close();
+    showInquiryForm();
 
     if (data) {
       const radio = document.querySelector(`input[name="type"][value="${CSS.escape(data.inquiryType)}"]`);
@@ -451,28 +432,109 @@
     }, 450);
   });
 
-  /* ---------- 8. Copy Email & Honest Inquiry Form Builder ---------- */
+  /* ---------- 8. Copy Email & Google Apps Script Inquiry Form ---------- */
   const copyEmailBtn = document.getElementById('copy-email-btn');
   copyEmailBtn?.addEventListener('click', async () => {
     const ok = await copyToClipboard(CONTACT_EMAIL);
     showToast(ok ? `이메일 주소(${CONTACT_EMAIL})가 복사되었습니다.` : `복사에 실패했습니다. 직접 입력해 주세요: ${CONTACT_EMAIL}`);
   });
 
+  const inquiryCardHead = document.getElementById('inquiry-card-head');
   const inquiryForm = document.getElementById('inquiry-form');
+  const inquirySubmitBtn = document.getElementById('inquiry-submit-btn');
+  const inquirySubmitLabel = inquirySubmitBtn?.querySelector('.btn-label');
+  const inquiryMailtoBtn = document.getElementById('inquiry-mailto-btn');
+  const inquirySuccess = document.getElementById('inquiry-success');
+  const inquirySuccessTitle = document.getElementById('inquiry-success-title');
+  const inquirySuccessId = document.getElementById('inquiry-success-id');
+  const inquirySuccessType = document.getElementById('inquiry-success-type');
+  const inquirySuccessContact = document.getElementById('inquiry-success-contact');
+  const inquiryResetBtn = document.getElementById('inquiry-reset-btn');
   const formError = document.getElementById('form-error');
   const copyInquiryBtn = document.getElementById('copy-inquiry-btn');
+
+  let formLoadedAt = Date.now();
+  let isSubmittingInquiry = false;
+
+  function isGasConfigured() {
+    return GAS_URL_PATTERN.test(GAS_WEB_APP_URL.trim());
+  }
+
+  function clearValidationErrors() {
+    if (formError) formError.textContent = '';
+    inquiryForm?.querySelectorAll('[aria-invalid="true"]').forEach((el) => {
+      el.removeAttribute('aria-invalid');
+    });
+  }
+
+  function showValidationError(message, focusEl) {
+    clearValidationErrors();
+    if (formError) formError.textContent = message;
+    if (focusEl instanceof HTMLElement) {
+      focusEl.setAttribute('aria-invalid', 'true');
+      focusEl.focus();
+    }
+  }
+
+  function setSubmittingState(submitting) {
+    isSubmittingInquiry = submitting;
+    if (inquirySubmitBtn instanceof HTMLButtonElement) {
+      inquirySubmitBtn.disabled = submitting;
+      inquirySubmitBtn.classList.toggle('is-loading', submitting);
+      inquirySubmitBtn.setAttribute('aria-busy', String(submitting));
+    }
+    if (inquirySubmitLabel) {
+      inquirySubmitLabel.textContent = submitting ? '접수 중...' : '문의 바로 보내기';
+    }
+    if (copyInquiryBtn instanceof HTMLButtonElement) {
+      copyInquiryBtn.disabled = submitting;
+    }
+  }
+
+  function showInquiryForm({ resetFields = false, focusName = false } = {}) {
+    if (resetFields && inquiryForm instanceof HTMLFormElement) {
+      inquiryForm.reset();
+      formLoadedAt = Date.now();
+    }
+    clearValidationErrors();
+    if (inquirySuccess) inquirySuccess.hidden = true;
+    if (inquiryCardHead) inquiryCardHead.hidden = false;
+    if (inquiryForm) inquiryForm.hidden = false;
+
+    if (focusName) {
+      document.getElementById('inq-name')?.focus();
+    }
+  }
+
+  function showInquirySuccess({ inquiryId, type, contact }) {
+    if (inquirySuccessId) inquirySuccessId.textContent = inquiryId || '접수 완료';
+    if (inquirySuccessType) inquirySuccessType.textContent = type || '-';
+    if (inquirySuccessContact) inquirySuccessContact.textContent = contact || '-';
+
+    if (inquiryForm instanceof HTMLFormElement) {
+      inquiryForm.reset();
+      inquiryForm.hidden = true;
+    }
+    if (inquiryCardHead) inquiryCardHead.hidden = true;
+    if (inquirySuccess) inquirySuccess.hidden = false;
+    formLoadedAt = Date.now();
+
+    inquirySuccessTitle?.focus({ preventScroll: true });
+  }
 
   function collectInquiryData() {
     const nameEl = document.getElementById('inq-name');
     const contactEl = document.getElementById('inq-contact');
     const budgetEl = document.getElementById('inq-budget');
     const msgEl = document.getElementById('inq-message');
+    const websiteEl = document.getElementById('inq-website');
     const typeEl = document.querySelector('input[name="type"]:checked');
 
     const name = nameEl instanceof HTMLInputElement ? nameEl.value.trim() : '';
     const contact = contactEl instanceof HTMLInputElement ? contactEl.value.trim() : '';
     const budget = budgetEl instanceof HTMLInputElement ? budgetEl.value.trim() : '';
     const message = msgEl instanceof HTMLTextAreaElement ? msgEl.value.trim() : '';
+    const website = websiteEl instanceof HTMLInputElement ? websiteEl.value.trim() : '';
     const type = typeEl instanceof HTMLInputElement ? typeEl.value : '반응형 홈페이지';
 
     if (!name) {
@@ -498,40 +560,141 @@
       message,
     ].join('\n');
 
-    return { subject, body };
+    return { name, contact, type, budget, message, website, subject, body };
   }
 
-  inquiryForm?.addEventListener('submit', (e) => {
+  function openMailtoUrl(subject, body) {
+    const params = [];
+    if (subject) params.push(`subject=${encodeURIComponent(subject)}`);
+    if (body) params.push(`body=${encodeURIComponent(body)}`);
+    const query = params.length > 0 ? `?${params.join('&')}` : '';
+    window.location.href = `mailto:${CONTACT_EMAIL}${query}`;
+  }
+
+  async function submitInquiryToGas(payload) {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), GAS_REQUEST_TIMEOUT_MS);
+
+    try {
+      // Google Apps Script는 OPTIONS 프리플라이트를 지원하지 않으므로
+      // text/plain + redirect: 'follow' 조합으로 CORS 차단 없이 JSON 응답을 수신
+      const response = await fetch(GAS_WEB_APP_URL.trim(), {
+        method: 'POST',
+        redirect: 'follow',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8',
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+
+      const rawText = await response.text();
+      let data = null;
+      try {
+        data = JSON.parse(rawText);
+      } catch (_parseErr) {
+        throw new Error('서버 응답을 확인할 수 없습니다. 잠시 후 다시 시도해 주세요.');
+      }
+
+      if (!response.ok || !data || data.ok !== true) {
+        throw new Error(data?.error || '문의 접수에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+      }
+
+      return data;
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') {
+        throw new Error('응답 시간이 초과되었습니다. 잠시 후 다시 시도하거나 [문의 내용 복사]를 이용해 주세요.');
+      }
+      throw err;
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }
+
+  inquiryForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (isSubmittingInquiry) return;
+
     const result = collectInquiryData();
     if (result.error) {
-      if (formError) formError.textContent = result.error;
-      result.focusEl?.focus();
+      showValidationError(result.error, result.focusEl);
       return;
     }
 
-    if (formError) formError.textContent = '';
-    const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(result.subject)}&body=${encodeURIComponent(result.body)}`;
-    window.location.href = mailtoUrl;
-    showToast('기본 메일 앱을 엽니다. 열리지 않으면 [문의 내용 복사]를 이용해 주세요.');
+    clearValidationErrors();
+
+    // GAS 웹 앱 URL이 아직 연결되지 않은 경우 안전하게 mailto 폴백
+    if (!isGasConfigured()) {
+      openMailtoUrl(result.subject, result.body);
+      showToast('기본 메일 앱을 엽니다. 열리지 않으면 [문의 내용 복사]를 이용해 주세요.');
+      return;
+    }
+
+    setSubmittingState(true);
+    try {
+      const responseData = await submitInquiryToGas({
+        name: result.name,
+        contact: result.contact,
+        type: result.type,
+        budget: result.budget,
+        message: result.message,
+        website: result.website,
+        elapsedMs: Date.now() - formLoadedAt,
+        sourceUrl: window.location.href,
+      });
+
+      showInquirySuccess({
+        inquiryId: responseData.inquiryId,
+        type: result.type,
+        contact: result.contact,
+      });
+      showToast('문의가 정상적으로 접수되었습니다. 확인 후 빠르게 회신드리겠습니다!');
+    } catch (err) {
+      const message =
+        err instanceof Error && err.message
+          ? err.message
+          : '네트워크 오류로 전송하지 못했습니다. [문의 내용 복사] 또는 메일 앱을 이용해 주세요.';
+      if (formError) {
+        formError.textContent = `${message} (입력하신 내용은 그대로 유지됩니다.)`;
+      }
+      showToast('전송 중 문제가 발생했습니다. 아래 안내를 확인해 주세요.');
+    } finally {
+      setSubmittingState(false);
+    }
+  });
+
+  inquiryMailtoBtn?.addEventListener('click', () => {
+    const result = collectInquiryData();
+    if (result.error) {
+      openMailtoUrl('[와일로소프트 문의] 제작 상담 요청', '');
+    } else {
+      openMailtoUrl(result.subject, result.body);
+    }
+    showToast('기본 메일 앱을 엽니다.');
   });
 
   copyInquiryBtn?.addEventListener('click', async () => {
     const result = collectInquiryData();
     if (result.error) {
-      if (formError) formError.textContent = result.error;
-      result.focusEl?.focus();
+      showValidationError(result.error, result.focusEl);
       return;
     }
 
-    if (formError) formError.textContent = '';
+    clearValidationErrors();
     const formatted = `받는 사람: ${CONTACT_EMAIL}\n제목: ${result.subject}\n\n${result.body}`;
     const ok = await copyToClipboard(formatted);
-    showToast(ok ? `문의 내용이 복사되었습니다. ${CONTACT_EMAIL}로 붙여넣어 보내주세요!` : '복사에 실패했습니다. 메일 앱으로 보내기를 이용해 주세요.');
+    showToast(ok ? `문의 내용이 복사되었습니다. ${CONTACT_EMAIL}로 붙여넣어 보내주세요!` : '복사에 실패했습니다. 메일 앱으로 열기를 이용해 주세요.');
   });
 
-  // 입력 시 에러 문구 즉시 정리
-  inquiryForm?.addEventListener('input', () => {
+  inquiryResetBtn?.addEventListener('click', () => {
+    showInquiryForm({ resetFields: true, focusName: true });
+  });
+
+  // 입력 시 해당 필드 및 전체 에러 문구 즉시 정리
+  inquiryForm?.addEventListener('input', (e) => {
+    if (e.target instanceof HTMLElement && e.target.getAttribute('aria-invalid') === 'true') {
+      e.target.removeAttribute('aria-invalid');
+    }
     if (formError && formError.textContent) {
       formError.textContent = '';
     }

@@ -2108,20 +2108,6 @@ ol {
   flex: 1;
 }
 
-.p-admin-note {
-  margin-top: 0.55rem;
-  font-size: 0.76rem;
-  color: var(--mint-600);
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.p-admin-note:hover {
-  text-decoration: underline;
-}
-
 /* ==========================================================================
    7. Process & Strengths Section
    ========================================================================== */
@@ -2491,6 +2477,26 @@ ol {
   box-shadow: 0 0 0 3.5px rgba(59, 130, 246, 0.16);
 }
 
+.form-control[aria-invalid="true"] {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+.form-control[aria-invalid="true"]:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3.5px rgba(220, 38, 38, 0.14);
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
 textarea.form-control {
   resize: vertical;
   min-height: 112px;
@@ -2562,6 +2568,136 @@ textarea.form-control {
   font-weight: 600;
   color: #dc2626;
   min-height: 1.2em;
+}
+
+.form-link-btn {
+  display: inline;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--blue-600);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.form-link-btn:hover {
+  color: var(--blue-700);
+}
+
+.btn:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-spinner {
+  display: none;
+  width: 15px;
+  height: 15px;
+  border: 2.2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: wilo-spin 0.75s linear infinite;
+}
+
+.btn.is-loading .btn-icon {
+  display: none;
+}
+
+.btn.is-loading .btn-spinner {
+  display: inline-block;
+}
+
+@keyframes wilo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.inquiry-success:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem 0.5rem 0.75rem;
+}
+
+.inquiry-success-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(20, 184, 166, 0.14);
+  color: var(--mint-600);
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.1rem;
+}
+
+.inquiry-success-badge svg {
+  width: 28px;
+  height: 28px;
+}
+
+.inquiry-success h3 {
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: var(--ink-900);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.inquiry-success h3:focus {
+  outline: none;
+}
+
+.inquiry-success-desc {
+  font-size: 0.9rem;
+  color: var(--ink-600);
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
+}
+
+.inquiry-success-card {
+  width: 100%;
+  background: var(--surface-mist);
+  border: 1px solid var(--line-light);
+  border-radius: 12px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1.1rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.inquiry-success-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.inquiry-success-row span {
+  color: var(--ink-500);
+  flex-shrink: 0;
+}
+
+.inquiry-success-row strong {
+  color: var(--ink-900);
+  font-weight: 700;
+  word-break: break-all;
+  text-align: right;
+}
+
+.inquiry-success-note {
+  font-size: 0.79rem;
+  color: var(--ink-500);
+  line-height: 1.6;
+  margin-bottom: 1.35rem;
 }
 
 /* ==========================================================================
@@ -2791,23 +2927,6 @@ textarea.form-control {
   max-width: 100%;
   border-radius: 26px;
   border: 6px solid #0b1220;
-}
-
-.preview-admin-bar {
-  display: none;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  padding: 0.6rem 1.25rem;
-  background: rgba(13, 148, 136, 0.18);
-  border-bottom: 1px solid rgba(45, 212, 191, 0.25);
-  font-size: 0.82rem;
-  color: #ccfbf1;
-}
-
-.preview-admin-bar.is-visible {
-  display: flex;
 }
 
 .detail-body {
